@@ -6,7 +6,7 @@ Other Ideas to add to the game:
         But the word will be harder depending on number of players who gamble
 
 
-Client Game Join window:
+Client Gate Join window: - ClientGatePanel.fxml
     Title screen, think Kahoot
     Code and name txt boxes
     Click to play.
@@ -14,13 +14,13 @@ Client Game Join window:
         Can see other player names (maybe minor name censoring check)
         Waiting for host to start game or maybe when reaches player count
 
-Server Control window:
+Server Control window: - ServerPanel.fxml
     Server set up for a game lobby
     Game observer panel depending on code at top/ can swap between multiple
     Random code generator
     Game starter
 
-Client player window:
+Client player window: - ClientPlayerPanel.fxml
     Panel for live image
     Panel with past personal response + submission and button for new response (either button or enter submits)
     Panel with live chat for players to look at and see
@@ -29,7 +29,7 @@ Client player window:
     Report button for if a drawer is just spelling the word out, takes 60% vote to disable drawer otherwise reporter loses button
         Report should cover chat not image in case players still want to play during it
 
-Client drawer window:
+Client drawer window: - ClientDrawerPanel.fxml
     Panel for drawing
     Panel with word and art supplies
     Panel with live chat for drawer response
@@ -37,7 +37,7 @@ Client drawer window:
     Points depend on ((player1 time / total time) + (player2 time / total time)) / number of players
     Completion #/total players somewhere
 
-Winner/Round winner window:
+Winner/Round winner window: - ClientResultsPanel.fxml
     Pops up and shows current stats in game
     Shows top 5
     Shows your place/score
