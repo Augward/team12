@@ -1,0 +1,44 @@
+Other Ideas to add to the game:
+    Add new panels, ideas, actions, whatever gives more interaction/fun
+    Like a vote report button because we all hate when the person writes a word
+    Power ups!!
+    Gambling points!! Bet up to half that you will get it right next round to almost double it
+        But the word will be harder depending on number of players who gamble
+
+
+Client Game Join window:
+    Title screen, think Kahoot
+    Code and name txt boxes
+    Click to play.
+        Puts you in waiting room with que of size (10 - 100?)
+        Can see other player names (maybe minor name censoring check)
+        Waiting for host to start game or maybe when reaches player count
+
+Server Control window:
+    Server set up for a game lobby
+    Game observer panel depending on code at top/ can swap between multiple
+    Random code generator
+    Game starter
+
+Client player window:
+    Panel for live image
+    Panel with past personal response + submission and button for new response (either button or enter submits)
+    Panel with live chat for players to look at and see
+    Timer so they can hurry
+    Completion #/total players somewhere
+    Report button for if a drawer is just spelling the word out, takes 60% vote to disable drawer otherwise reporter loses button
+        Report should cover chat not image in case players still want to play during it
+
+Client drawer window:
+    Panel for drawing
+    Panel with word and art supplies
+    Panel with live chat for drawer response
+    Timer so they can hurry
+    Points depend on ((player1 time / total time) + (player2 time / total time)) / number of players
+    Completion #/total players somewhere
+
+Winner/Round winner window:
+    Pops up and shows current stats in game
+    Shows top 5
+    Shows your place/score
+    Shows who is above and below u
