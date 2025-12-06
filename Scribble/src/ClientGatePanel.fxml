@@ -11,56 +11,64 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ClientGateController">
    <children>
-      <GridPane gridLinesVisible="true" prefHeight="800.0" prefWidth="800.0">
+      <GridPane prefHeight="800.0" prefWidth="800.0" style="-fx-background-color: #1368CE;">
         <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" prefWidth="20.0" />
+          <ColumnConstraints hgrow="SOMETIMES" prefWidth="760.0" />
+            <ColumnConstraints hgrow="SOMETIMES" prefWidth="20.0" />
         </columnConstraints>
         <rowConstraints>
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="356.6666259765625" minHeight="10.0" prefHeight="356.6666259765625" vgrow="SOMETIMES" />
-            <RowConstraints maxHeight="192.0" minHeight="10.0" prefHeight="43.3333740234375" vgrow="SOMETIMES" />
+            <RowConstraints prefHeight="20.0" vgrow="SOMETIMES" />
+          <RowConstraints prefHeight="120.0" vgrow="SOMETIMES" />
+          <RowConstraints prefHeight="100.0" vgrow="SOMETIMES" />
+          <RowConstraints prefHeight="380.0" vgrow="SOMETIMES" />
+            <RowConstraints prefHeight="160.0" vgrow="SOMETIMES" />
+            <RowConstraints prefHeight="20.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Label text="Drawn Out Game" GridPane.halignment="CENTER">
+            <AnchorPane style="-fx-background-color: #46178F;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Drawn Out Game" textFill="WHITE" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                <font>
                   <Font name="Comic Sans MS" size="60.0" />
                </font>
             </Label>
-            <GridPane GridPane.rowIndex="1">
+            <GridPane GridPane.columnIndex="1" GridPane.rowIndex="2">
               <columnConstraints>
-                <ColumnConstraints fillWidth="false" hgrow="SOMETIMES" maxWidth="575.3333435058594" minWidth="10.0" prefWidth="338.66665140787757" />
-                <ColumnConstraints fillWidth="false" hgrow="SOMETIMES" maxWidth="508.33332316080725" minWidth="10.0" prefWidth="321.00001525878906" />
+                <ColumnConstraints fillWidth="false" hgrow="SOMETIMES" maxWidth="575.3333435058594" minWidth="10.0" prefWidth="258.86668701171874" />
+                <ColumnConstraints fillWidth="false" hgrow="SOMETIMES" maxWidth="508.33332316080725" minWidth="10.0" prefWidth="315.9333129882812" />
                   <ColumnConstraints fillWidth="false" hgrow="SOMETIMES" maxWidth="508.33332316080725" minWidth="10.0" prefWidth="226.99994913736975" />
               </columnConstraints>
               <rowConstraints>
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <TextField fx:id="nameTextField" prefHeight="52.0" prefWidth="288.0" promptText="Name" GridPane.columnIndex="1" GridPane.halignment="CENTER">
+                  <AnchorPane prefWidth="800.0" style="-fx-background-color: #46178F;" />
+                  <AnchorPane prefWidth="800.0" style="-fx-background-color: #46178F;" GridPane.columnIndex="1" />
+                  <AnchorPane prefWidth="800.0" style="-fx-background-color: #46178F;" GridPane.columnIndex="2" />
+                  <TextField fx:id="nameTextField" prefHeight="45.0" prefWidth="300.0" promptText="Name" GridPane.columnIndex="1" GridPane.halignment="CENTER">
                      <font>
                         <Font size="25.0" />
                      </font>
                   </TextField>
-                  <Label text="Enter Player Name:" GridPane.halignment="CENTER">
+                  <Label prefHeight="45.0" prefWidth="175.0" text="Enter Name:" textFill="WHITE" GridPane.halignment="CENTER">
                      <font>
                         <Font size="30.0" />
                      </font>
                   </Label>
-                  <Button fx:id="joinGameButton" mnemonicParsing="false" onAction="#joinGameButtonAction" text="Join" GridPane.columnIndex="2" GridPane.halignment="CENTER">
+                  <Button fx:id="joinGameButton" mnemonicParsing="false" onAction="#joinGameButtonAction" prefHeight="45.0" prefWidth="100.0" text="Join" GridPane.columnIndex="2" GridPane.halignment="CENTER">
                      <font>
                         <Font size="25.0" />
                      </font>
                   </Button>
                </children>
             </GridPane>
-            <GridPane GridPane.rowIndex="2">
+            <GridPane GridPane.columnIndex="1" GridPane.rowIndex="3">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
               </columnConstraints>
               <rowConstraints>
-                <RowConstraints maxHeight="172.66668701171875" minHeight="10.0" prefHeight="64.66668701171875" vgrow="SOMETIMES" />
-                <RowConstraints maxHeight="291.99997965494794" minHeight="10.0" prefHeight="291.99997965494794" vgrow="SOMETIMES" />
+                <RowConstraints prefHeight="70.0" vgrow="SOMETIMES" />
+                <RowConstraints prefHeight="310.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
                   <Label text="Current Players:" GridPane.halignment="CENTER">
@@ -70,10 +78,12 @@
                   </Label>
                   <GridPane GridPane.halignment="CENTER" GridPane.rowIndex="1">
                     <columnConstraints>
-                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" prefWidth="50.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" prefWidth="175.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" prefWidth="175.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" prefWidth="175.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" prefWidth="175.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" prefWidth="50.0" />
                     </columnConstraints>
                     <rowConstraints>
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -82,82 +92,82 @@
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <Label fx:id="name9Label" text="Name" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                        <Label fx:id="name9Label" text="Name" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                            <font>
                               <Font size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="name1Label" text="Name" GridPane.halignment="CENTER">
+                        <Label fx:id="name1Label" text="Name" GridPane.columnIndex="1" GridPane.halignment="CENTER">
                            <font>
                               <Font size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="name5Label" text="Name" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+                        <Label fx:id="name5Label" text="Name" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                            <font>
                               <Font size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="name13Label" text="Name" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+                        <Label fx:id="name13Label" text="Name" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3">
                            <font>
                               <Font size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="name2Label" text="Name" GridPane.columnIndex="1" GridPane.halignment="CENTER">
+                        <Label fx:id="name2Label" text="Name" GridPane.columnIndex="2" GridPane.halignment="CENTER">
                            <font>
                               <Font size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="name6Label" text="Name" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+                        <Label fx:id="name6Label" text="Name" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                            <font>
                               <Font size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="name10Label" text="Name" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                        <Label fx:id="name10Label" text="Name" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                            <font>
                               <Font size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="name14Label" text="Name" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+                        <Label fx:id="name14Label" text="Name" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3">
                            <font>
                               <Font size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="name3Label" text="Name" GridPane.columnIndex="2" GridPane.halignment="CENTER">
+                        <Label fx:id="name3Label" text="Name" GridPane.columnIndex="3" GridPane.halignment="CENTER">
                            <font>
                               <Font size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="name7Label" text="Name" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+                        <Label fx:id="name7Label" text="Name" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                            <font>
                               <Font size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="name11Label" text="Name" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                        <Label fx:id="name11Label" text="Name" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                            <font>
                               <Font size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="name15Label" text="Name" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+                        <Label fx:id="name15Label" text="Name" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3">
                            <font>
                               <Font size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="name4Label" text="Name" GridPane.columnIndex="3" GridPane.halignment="CENTER">
+                        <Label fx:id="name4Label" text="Name" GridPane.columnIndex="4" GridPane.halignment="CENTER">
                            <font>
                               <Font size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="name8Label" text="Name" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+                        <Label fx:id="name8Label" text="Name" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                            <font>
                               <Font size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="name12Label" text="Name" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                        <Label fx:id="name12Label" text="Name" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                            <font>
                               <Font size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="name16Label" text="Name" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+                        <Label fx:id="name16Label" text="Name" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="3">
                            <font>
                               <Font size="20.0" />
                            </font>
@@ -166,16 +176,30 @@
                   </GridPane>
                </children>
             </GridPane>
-            <Label text="Waiting for Host to Start..." GridPane.halignment="CENTER" GridPane.rowIndex="3">
+            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="100.0" prefWidth="450.0" text="Waiting for Host to Start Game..." textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4">
                <font>
-                  <Font size="30.0" />
+                  <Font size="31.0" />
                </font>
             </Label>
-            <Button fx:id="startGameButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#startGameButtonAction" prefHeight="106.0" prefWidth="375.0" text="Host Start Game" textAlignment="CENTER" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+            <Button fx:id="startGameButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#startGameButtonAction" prefHeight="100.0" prefWidth="450.0" text="Host Start Game" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4">
                <font>
-                  <Font name="Comic Sans MS" size="36.0" />
+                  <Font name="Comic Sans MS" size="48.0" />
                </font>
             </Button>
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" />
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" GridPane.columnIndex="1" />
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" GridPane.columnIndex="2" />
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" GridPane.rowIndex="1" />
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" GridPane.rowIndex="2" />
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" GridPane.rowIndex="3" />
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" GridPane.rowIndex="4" />
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" GridPane.rowIndex="5" />
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" GridPane.columnIndex="2" GridPane.rowIndex="5" />
          </children>
       </GridPane>
    </children>

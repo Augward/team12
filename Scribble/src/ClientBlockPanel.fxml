@@ -34,7 +34,7 @@
                   <AnchorPane prefHeight="200.0" prefWidth="761.0" style="-fx-background-color: #46178F;" />
                </graphic>
             </Label>
-            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="393.0" prefWidth="800.0" text="Waiting for current game to end...               Live Game Report Below:" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="393.0" prefWidth="800.0" text="Waiting for current game to end...               Live Game Report Below:" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2">
                <font>
                   <Font name="Comic Sans MS" size="36.0" />
                </font>
