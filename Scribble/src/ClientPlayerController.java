@@ -39,8 +39,26 @@ public class ClientPlayerController {
     @FXML
     private TextField completeLocation;
 
+
+    @FXML
+    private Label drawerPrompt;
+
+    @FXML
+    private Label guesserPrompt;
+
     @FXML
     private TextField wordToDraw;
+
+    @FXML
+    private TextField wordGuess;
+
+    @FXML
+    private TextArea pastGuesses;
+
+
+    @FXML
+    private Button endGameButton;
+
 
 
 
@@ -114,9 +132,15 @@ public class ClientPlayerController {
         brushColor = Color.BLACK;
         brushSize = 3;
     }
+
     @FXML
     public void eraserButtonPressed(){
         brushColor = Color.WHITE;
         brushSize = 6;
+    }
+
+    @FXML
+    private void endGameButtonPressed(){
+
     }
 }
