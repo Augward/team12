@@ -7,7 +7,6 @@ import java.net.Socket;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -26,7 +25,7 @@ public class Server {
 
     private int roundNumber = 0;
     private int counter = 1;
-    private int ClientsActive = 0;
+    private int clientsActive = 0;
 
     public Server(ServerController controller) {
         this.controller = controller;
@@ -38,10 +37,13 @@ public class Server {
 
             while (true) {
                 try {
-                    clientHandlers.add(new ClientHandler(counter));
-                    clientHandlers.get(counter).waitForConnection();
-                    ClientsActive++;
-                    executorService.execute(clientHandlers.get(counter));
+                    ClientHandler handler = new ClientHandler(counter);
+                    clientHandlers.add(handler);
+
+                    handler.waitForConnection();
+                    executorService.execute(handler);
+
+                    clientsActive++;
                 }
                 catch (EOFException eofException){
                     controller.serverInput("\nServer terminated connection");
@@ -108,16 +110,23 @@ public class Server {
                 try {
                     getStreams();
                     processConnection();
-                    ClientsActive--;
                 }
                 catch (EOFException eofException) {
-
+                    controller.serverInput("\nServer" + clientID + " terminated connection");
+                } finally {
+                    closeConnection();
                 }
+            }
+            catch (IOException ioException) {
+                ioException.printStackTrace();
             }
         }
 
         private void waitForConnection() throws IOException {
+
+            controller.serverInput("Waiting for connection from " + clientID + "\n");
             connection = server.accept();
+            controller.serverInput("Connection with " + clientID + " secured");
         }
 
         private void getStreams() throws IOException {
@@ -125,22 +134,49 @@ public class Server {
             output.flush();
 
             input = new ObjectInputStream(connection.getInputStream());
+
+            controller.serverInput("\nGot I/O streams\n");
         }
 
         private void processConnection() throws IOException {
             String message = "Connection " + clientID + " successful";
             sendData(message);
+
+            do{
+                try{
+                    message = (String) input.readObject();
+                    controller.serverInput("\n" + clientID + " " + message);
+                }
+                catch (ClassNotFoundException classNotFoundException) {
+                    controller.serverInput("\nUnknown object type received");
+                }
+            } while (!message.equals("CLIENT: TERMINATE"));
+
         }
 
         private void closeConnection() {
+            controller.serverInput("\nTerminating connection " + clientID + "\n");
+            controller.serverInput("\nNumber of connections = " + clientsActive + "\n");
             isRunning = false;
+            clientsActive--;
+
+            try {
+                output.close();
+                input.close();
+                connection.close();
+            }
+            catch (IOException ioException){
+                ioException.printStackTrace();
+            }
         }
 
         private void sendData(String message) {
             try{
-                output.writeObject("Server" + clientID + ": " + message);
+                output.writeObject("Server " + clientID + ": " + message);
                 output.flush();
+                controller.serverInput("\nServer " + clientID + ": " + message);
             } catch (IOException e) {
+                controller.serverInput("\nError writing object");
                 throw new RuntimeException(e);
             }
         }
