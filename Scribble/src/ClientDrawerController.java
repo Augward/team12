@@ -5,6 +5,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.paint.Color;
+import java.io.*;
+import java.util.ArrayList;
+import java.util.Random;
 
 
 public class ClientDrawerController {
@@ -56,7 +59,17 @@ public class ClientDrawerController {
     private int brushSize = 3;
 
     @FXML
-    public void initialize() {
+    public void initialize() throws IOException {
+        BufferedReader bfr = new BufferedReader(new FileReader("../resources/words.txt"));
+        ArrayList<String> words = new ArrayList<>();
+        String line;
+        while((line = bfr.readLine()) != null){
+            words.add(line);
+        }
+        Random rand = new Random();
+        int randNum = rand.nextInt(words.size());
+        wordToDrawLabel.setText(words.get(randNum));
+
         gc = drawingCanvas.getGraphicsContext2D();
         gc.setLineWidth(brushSize);
 
