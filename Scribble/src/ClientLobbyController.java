@@ -1,7 +1,7 @@
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-public class ClientGateController {
+public class ClientLobbyController {
 
     @FXML private Label name1Label;
     @FXML private Label name2Label;
