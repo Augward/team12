@@ -12,7 +12,6 @@ public class Player {
     }
 
     public void send(String message){
-
     }
 
     public boolean isDrawing() {
