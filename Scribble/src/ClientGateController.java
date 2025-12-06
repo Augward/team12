@@ -1,8 +1,6 @@
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-import java.awt.event.ActionEvent;
-
 public class ClientGateController {
 
     @FXML private Label name1Label;
