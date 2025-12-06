@@ -1,3 +1,4 @@
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
@@ -19,8 +20,13 @@ public class ServerController {
 
 
     @FXML
-    private void serverInput() {
-        serverLogs.setText(serverLogs.getText()); //TODO
+    public void serverInput(final String message) {
+        Platform.runLater(new Runnable() { // allows code to be executed on the JavaFX Application Thread from any other thread
+            @Override
+            public void run() {
+                serverLogs.appendText(message + "\n");
+            }
+        });
     }
 
     @FXML
