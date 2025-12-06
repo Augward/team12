@@ -2,6 +2,8 @@
 
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -53,6 +55,11 @@
                         <Font name="Comic Sans MS" size="18.0" />
                      </font>
                   </TextArea>
+                  <ImageView fitHeight="112.0" fitWidth="120.0" opacity="0.7" pickOnBounds="true" preserveRatio="true" translateX="15.0">
+                     <image>
+                        <Image url="@../resources/loading.gif" />
+                     </image>
+                  </ImageView>
                </children>
             </GridPane>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" />
