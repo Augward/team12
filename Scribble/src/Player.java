@@ -10,6 +10,10 @@ public class Player {
         isHost = false;
         isDrawing = false;
     }
+
+    public void send(String message){
+    }
+
     public boolean isDrawing() {
         return isDrawing;
     }
