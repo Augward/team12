@@ -41,9 +41,9 @@ public class Server {
                     clientHandlers.add(handler);
 
                     handler.waitForConnection();
-                    executorService.execute(handler);
-
                     clientsActive++;
+
+                    executorService.execute(handler);
                 }
                 catch (EOFException eofException){
                     controller.serverInput("\nServer terminated connection");
