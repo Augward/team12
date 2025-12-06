@@ -76,43 +76,6 @@ public class ClientDrawerController {
     }
 
     @FXML
-    public void changeColor(ActionEvent event) {
-        Button btn = (Button) event.getSource();
-        String id = btn.getId();
-
-        switch(id){
-            case "redButton":
-                brushColor = Color.RED;
-                break;
-            case "orangeButton":
-                brushColor = Color.ORANGE;
-                break;
-            case "yellowButton":
-                brushColor = Color.YELLOW;
-                break;
-            case "greenButton":
-                brushColor = Color.GREEN;
-                break;
-            case "blueButton":
-                brushColor = Color.BLUE;
-                break;
-            case "purpleButton":
-                brushColor = Color.PURPLE;
-                break;
-            case "greyButton":
-                brushColor = Color.GRAY;
-                break;
-            case "blackButton":
-                brushColor = Color.BLACK;
-                break;
-            case "eraserButton":
-                brushColor = Color.WHITE;
-                brushSize = 6;
-                break;
-            case "paintBrushButton":
-                brushColor = Color.BLACK;
-                brushSize = 3;
-                break;
-        }
+    public void changeColor() {
     }
 }
