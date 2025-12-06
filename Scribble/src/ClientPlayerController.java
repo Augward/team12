@@ -1,9 +1,6 @@
 import javafx.fxml.FXML;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
+import javafx.scene.canvas.*;
+import javafx.scene.control.*;
 import javafx.scene.paint.Color;
 import java.io.*;
 import java.util.ArrayList;
@@ -12,47 +9,40 @@ import java.util.Random;
 
 public class ClientPlayerController {
 
-    @FXML
-    private Button blackButton;
+    @FXML private Button blackButton;
+    @FXML private Button blueButton;
+    @FXML private Button purpleButton;
+    @FXML private Button redButton;
+    @FXML private Button greenButton;
+    @FXML private Button greyButton;
+    @FXML private Button orangeButton;
+    @FXML private Button yellowButton;
+
+    @FXML private Button eraserButton;
+    @FXML private Button paintBrushButton;
+
 
     @FXML
-    private Button blueButton;
+    private TextArea guessChat;
 
     @FXML
-    private TextArea chatTextArea;
+    private TextArea scoreBoard;
+
 
     @FXML
     private Canvas drawingCanvas;
 
-    @FXML
-    private Button eraserButton;
 
     @FXML
-    private Button greenButton;
+    private TextField timerLocation;
 
     @FXML
-    private Button greyButton;
+    private TextField completeLocation;
 
     @FXML
-    private Button orangeButton;
+    private TextField wordToDraw;
 
-    @FXML
-    private Button paintBrushButton;
 
-    @FXML
-    private Button purpleButton;
-
-    @FXML
-    private Button redButton;
-
-    @FXML
-    private Label timerLabel;
-
-    @FXML
-    private Label wordToDrawLabel;
-
-    @FXML
-    private Button yellowButton;
 
     private Color brushColor = Color.BLACK;
     private GraphicsContext gc;
@@ -68,7 +58,7 @@ public class ClientPlayerController {
         }
         Random rand = new Random();
         int randNum = rand.nextInt(words.size());
-        wordToDrawLabel.setText(words.get(randNum));
+        wordToDraw.setText(words.get(randNum));
 
         gc = drawingCanvas.getGraphicsContext2D();
         gc.setLineWidth(brushSize);
