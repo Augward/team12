@@ -156,13 +156,28 @@
                               <Font size="30.0" />
                            </font>
                         </TextField>
+                        <TextField fx:id="wordGuess" layoutX="260.0" layoutY="10.0" prefHeight="70.0" prefWidth="250.0" promptText="Guess Here" GridPane.columnIndex="1">
+                           <font>
+                              <Font size="30.0" />
+                           </font>
+                        </TextField>
                      </children>
                   </GridPane>
-                  <Label prefHeight="70.0" prefWidth="250.0" style="-fx-background-color: white;" text="  Word to Draw: ">
+                  <Label fx:id="drawerPrompt" prefHeight="70.0" prefWidth="250.0" style="-fx-background-color: white;" text="  Word to Draw: ">
                      <font>
                         <Font size="30.0" />
                      </font>
                   </Label>
+                  <Label fx:id="guesserPrompt" layoutX="10.0" layoutY="10.0" prefHeight="70.0" prefWidth="250.0" style="-fx-background-color: white;" text="  Guess Word Here: ">
+                     <font>
+                        <Font size="28.0" />
+                     </font>
+                  </Label>
+                  <TextArea fx:id="pastGuesses" editable="false" prefHeight="100.0" prefWidth="500.0" promptText="- Past Guesses..." GridPane.rowIndex="1">
+                     <font>
+                        <Font size="28.0" />
+                     </font>
+                  </TextArea>
                </children>
             </GridPane>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #341539;" />
@@ -190,6 +205,22 @@
                   <Font size="72.0" />
                </font>
             </TextField>
+            <GridPane GridPane.columnIndex="1" GridPane.rowIndex="3">
+              <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints prefHeight="200.0" vgrow="SOMETIMES" />
+                <RowConstraints prefHeight="40.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <Button fx:id="endGameButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#endGameButtonPressed" prefHeight="30.0" prefWidth="250.0" style="-fx-background-color: red;" text="Host End Game" textAlignment="CENTER" GridPane.rowIndex="1">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Button>
+               </children>
+            </GridPane>
          </children>
       </GridPane>
    </children>
