@@ -1,6 +1,9 @@
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class ClientScoreController {
     private int player1Score;
@@ -34,4 +37,8 @@ public class ClientScoreController {
     @FXML private TextField player4NameText;
 
     @FXML private TextField player5NameText;
+
+    @FXML private void checkPlayerScores(ActionEvent event) {
+
+    }
 }
