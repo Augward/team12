@@ -47,7 +47,7 @@
                         <Font size="30.0" />
                      </font>
                   </Label>
-                  <Button fx:id="joinGameButton" mnemonicParsing="false" text="Join" GridPane.columnIndex="2" GridPane.halignment="CENTER">
+                  <Button fx:id="joinGameButton" mnemonicParsing="false" onAction="#joinGameButtonAction" text="Join" GridPane.columnIndex="2" GridPane.halignment="CENTER">
                      <font>
                         <Font size="25.0" />
                      </font>
@@ -171,7 +171,7 @@
                   <Font size="30.0" />
                </font>
             </Label>
-            <Button fx:id="startGameButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="106.0" prefWidth="375.0" text="Host Start Game" textAlignment="CENTER" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+            <Button fx:id="startGameButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#startGameButtonAction" prefHeight="106.0" prefWidth="375.0" text="Host Start Game" textAlignment="CENTER" GridPane.halignment="CENTER" GridPane.rowIndex="3">
                <font>
                   <Font name="Comic Sans MS" size="36.0" />
                </font>
