@@ -6,7 +6,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.paint.Color;
 
-import java.awt.event.ActionEvent;
 
 public class ClientDrawerController {
 
@@ -76,6 +75,45 @@ public class ClientDrawerController {
     }
 
     @FXML
-    public void changeColor() {
+    public void redButtonPressed(){
+        brushColor = Color.RED;
+    }
+    @FXML
+    public void orangeButtonPressed(){
+        brushColor = Color.ORANGE;
+    }
+    @FXML
+    public void yellowButtonPressed(){
+        brushColor = Color.YELLOW;
+    }
+    @FXML
+    public void greenButtonPressed(){
+        brushColor = Color.GREEN;
+    }
+    @FXML
+    public void blueButtonPressed(){
+        brushColor = Color.BLUE;
+    }
+    @FXML
+    public void purpleButtonPressed(){
+        brushColor = Color.PURPLE;
+    }
+    @FXML
+    public void greyButtonPressed(){
+        brushColor = Color.GRAY;
+    }
+    @FXML
+    public void blackButtonPressed(){
+        brushColor = Color.BLACK;
+    }
+    @FXML
+    public void paintBrushButtonPressed(){
+        brushColor = Color.BLACK;
+        brushSize = 3;
+    }
+    @FXML
+    public void eraserButtonPressed(){
+        brushColor = Color.WHITE;
+        brushSize = 6;
     }
 }
