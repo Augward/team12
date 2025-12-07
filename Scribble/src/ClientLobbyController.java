@@ -86,12 +86,12 @@ public class ClientLobbyController {
         }
     }
 
-    private void receiveMessage(String message){
+    public void receiveMessage(String message){
         // Receive message from server about next action / other actions
         // Should consistently update lobby
     }
 
-    public void updateLobby(String message){
+    private void updateLobby(String message){
         // Updates the player labels in the lobby, when new players join
     }
 }
