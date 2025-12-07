@@ -1,3 +1,4 @@
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
@@ -28,8 +29,9 @@ public class ClientLobbyController {
 
     public void setClient(Client client, Player player) {
         this.client = client;
-        client.setListener(this::receiveMessage);
         this.player = player;
+
+        client.setListener(this::receiveMessage);
     }
 
     public void recieveMessage(String message){
@@ -48,39 +50,31 @@ public class ClientLobbyController {
 
     @FXML
     private void initialize(){
-        labels.add(name1Label);
-        labels.add(name2Label);
-        labels.add(name3Label);
-        labels.add(name4Label);
-        labels.add(name5Label);
-        labels.add(name6Label);
-        labels.add(name7Label);
-        labels.add(name8Label);
-        labels.add(name9Label);
-        labels.add(name10Label);
-        labels.add(name11Label);
-        labels.add(name12Label);
-        labels.add(name13Label);
-        labels.add(name14Label);
-        labels.add(name15Label);
-        labels.add(name16Label);
-
-        startGameButton.setVisible(false);
+        labels.add(name1Label);        labels.add(name2Label);        labels.add(name3Label);        labels.add(name4Label);
+        labels.add(name5Label);        labels.add(name6Label);        labels.add(name7Label);        labels.add(name8Label);
+        labels.add(name9Label);        labels.add(name10Label);        labels.add(name11Label);        labels.add(name12Label);
+        labels.add(name13Label);        labels.add(name14Label);        labels.add(name15Label);        labels.add(name16Label);
     }
 
     @FXML
     private void joinGameButtonAction(){
-        String name = nameTextField.getText();
-        if (name == null || name.trim().isEmpty()) return;
+        String name = nameTextField.getText().trim();
+        if (name.isEmpty()) return;
         client.sendData("JOIN|" + name);
 
         player.setName(name);
+
+        Platform.runLater(() -> { //TODO, check Platform
+            nameTextField.setDisable(true);
+            joinGameButton.setDisable(true);
+        });
+
         if (Objects.equals(labels.get(0).getText(), "Name")) {
             player.setHost(true);
-            waitingForPlayers.setVisible(false);
             startGameButton.setVisible(true);
         }
 
+        waitingForPlayers.setVisible(false);
         for (Label label : labels) {
             if (!Objects.equals(label.getText(), "Name")) {
                 label.setText(name);
@@ -98,8 +92,6 @@ public class ClientLobbyController {
             if (player.isHost()) {
                 client.sendData("START|");
             }
-        } else {
-            client.sendData("INFO|Not enough players to start");
         }
     }
 }
