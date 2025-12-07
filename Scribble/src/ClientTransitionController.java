@@ -1,6 +1,8 @@
+import javafx.animation.*;
 import javafx.fxml.FXML;
 import javafx.scene.layout.*;
 import javafx.scene.shape.Circle;
+import javafx.util.Duration;
 
 public class ClientTransitionController {
 
@@ -8,25 +10,30 @@ public class ClientTransitionController {
     @FXML private Circle blueCircle;
 
 
-    private Client client;
-    private Player player;
     private ClientStateManager stateManager;
 
-
-    public void setClient(Client client, Player player) {
-        this.client = client;
-        client.setListener(this::receiveMessage);
-        this.player = player;
-    }
 
     public void setStateManager(ClientStateManager manager) {
         stateManager = manager;
     }
 
+    @FXML
+    private void initialize() { //TODO why not initializing on start?
+        transition();
+    }
+
 
     private void transition(){
-        //Background for this must be transparent,
-        //So circle fills up the screen, and we can overlay things seamlessly.
-        //Basically done by growing circle size
+
+        double newRadius = Math.max(transparentBackground.getWidth(), transparentBackground.getHeight()) * 2;
+
+        Timeline timeline = new Timeline();
+
+        KeyValue keyValue = new KeyValue(blueCircle.radiusProperty(), newRadius);
+        KeyFrame keyFrame = new KeyFrame(Duration.millis(1000), keyValue);
+
+        timeline.getKeyFrames().add(keyFrame);
+
+        timeline.play();
     }
 }
