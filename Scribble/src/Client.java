@@ -4,6 +4,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.InetAddress;
 import java.net.Socket;
+import java.util.function.Consumer;
 
 public class Client {
     private ObjectOutputStream output;
@@ -11,6 +12,7 @@ public class Client {
     private String message = "";
     private String chatServer;
     private Socket client;
+    private Consumer<String> listener;
 
     public Client(String host){
 
@@ -32,6 +34,10 @@ public class Client {
         finally {
             closeConnection();
         }
+    }
+
+    public void setListener(Consumer<String> listener){
+        this.listener = listener;
     }
 
     private void connectToServer() throws IOException {
