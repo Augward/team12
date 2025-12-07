@@ -140,12 +140,12 @@ public class ClientPlayerController {
             player.setDrawing(false);
         }
         else if (message.startsWith("GUESS")){
-            String[] mess = message.split(":");
+            String[] mess = message.split("\\|");
             String guess = mess[1];
             guessChat.appendText(guess);
         }
         else if (message.startsWith("TIME")){
-            String[] mess = message.split(":");
+            String[] mess = message.split("\\|");
             String time = mess[1];
             timerLocation.setText("0:".concat(time));
         }
