@@ -4,24 +4,28 @@ import javafx.scene.control.*;
 
 public class ClientScoreController {
 
+    @FXML private ListView<String> playerPlacementList;
+    @FXML private TextField firstPlace;
+
+    @FXML private Label finalResults;
+    @FXML private Label winnerLabel;
+
+
+    private Client client;
+    private Player player;
     private ClientStateManager stateManager;
 
-    @FXML
-    private ListView<String> playerPlacementList;
 
-    @FXML
-    private TextField firstPlace;
-
-
-    @FXML
-    private Label finalResults;
-
-    @FXML
-    private Label winnerLabel;
+    public void setClient(Client client, Player player) {
+        this.client = client;
+        client.setListener(this::receiveMessage);
+        this.player = player;
+    }
 
     public void setStateManager(ClientStateManager manager) {
         stateManager = manager;
     }
+
 
     @FXML private void checkPlayerScores() {
         //Updates the player placement list and first place person

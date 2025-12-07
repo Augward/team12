@@ -9,71 +9,52 @@ import java.util.*;
 
 public class ClientPlayerController {
 
-    private ClientStateManager stateManager;
-
-    @FXML private Button blackButton;
-    @FXML private Button blueButton;
-    @FXML private Button purpleButton;
-    @FXML private Button redButton;
-    @FXML private Button greenButton;
-    @FXML private Button greyButton;
-    @FXML private Button orangeButton;
-    @FXML private Button yellowButton;
+    @FXML private Button blackButton;    @FXML private Button blueButton;    @FXML private Button purpleButton;    @FXML private Button redButton;
+    @FXML private Button greenButton;    @FXML private Button greyButton;    @FXML private Button orangeButton;    @FXML private Button yellowButton;
 
     @FXML private Button eraserButton;
     @FXML private Button paintBrushButton;
 
 
-    @FXML
-    private TextArea guessChat;
+    @FXML private TextArea guessChat;
+    @FXML private TextArea scoreBoard;
+    @FXML private Canvas drawingCanvas;
+    @FXML private AnchorPane canvasShield;
 
-    @FXML
-    private TextArea scoreBoard;
+    @FXML private TextField timerLocation;
+    @FXML private TextField completeLocation;
 
+    @FXML private Label drawerPrompt;
+    @FXML private Label guesserPrompt;
 
-    @FXML
-    private Canvas drawingCanvas;
+    @FXML private TextField wordToDraw;
+    @FXML private TextField wordGuess;
 
-    @FXML
-    private AnchorPane canvasShield;
+    @FXML private TextArea pastGuesses;
 
-
-    @FXML
-    private TextField timerLocation;
-
-    @FXML
-    private TextField completeLocation;
-
-
-    @FXML
-    private Label drawerPrompt;
-
-    @FXML
-    private Label guesserPrompt;
-
-    @FXML
-    private TextField wordToDraw;
-
-    @FXML
-    private TextField wordGuess;
-
-    @FXML
-    private TextArea pastGuesses;
-
-
-    @FXML
-    private Button endGameButton;
-
-
+    @FXML private Button endGameButton;
 
 
     private Color brushColor = Color.BLACK;
     private GraphicsContext gc;
     private int brushSize = 3;
 
+
+    private Client client;
+    private Player player;
+    private ClientStateManager stateManager;
+
+
+    public void setClient(Client client, Player player) {
+        this.client = client;
+        client.setListener(this::receiveMessage);
+        this.player = player;
+    }
+
     public void setStateManager(ClientStateManager manager) {
         stateManager = manager;
     }
+
 
     @FXML
     public void initialize() throws IOException {
