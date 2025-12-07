@@ -109,21 +109,22 @@ public class ClientPlayerController {
     public void receiveMessage(String message){
         if (message.startsWith("CORRECT ANSWER")){
             String cor = completeLocation.getText();
-            String[] arr = cor.split("|");
+            String[] arr = cor.split("\\|");
             int c = Integer.parseInt(arr[0]);
             c += 1;
             String mess = String.valueOf(c).concat("|").concat(arr[1]);
             completeLocation.setText(mess);
             guessChat.appendText("Correct Guess");
         }
-        else if (message.startsWith("DRAWER")){
+        else if (message.startsWith("WORD") && Integer.parseInt(message.split("\\|")[1]) == player.getClientId()){
             guesserPrompt.setVisible(false);
             wordGuess.setVisible(false);
             pastGuesses.setVisible(false);
             canvasShield.setVisible(false);
             player.setDrawing(true);
+            wordToDraw.setText(message.split("\\|")[2]);
         }
-        else if (message.startsWith("GUESSER")){
+        else if (message.startsWith("WORD") && Integer.parseInt(message.split("\\|")[1]) != player.getClientId()){
             guesserPrompt.setVisible(true);
             wordGuess.setVisible(true);
             pastGuesses.setVisible(true);
@@ -131,17 +132,17 @@ public class ClientPlayerController {
             player.setDrawing(false);
         }
         else if (message.startsWith("GUESS")){
-            String[] mess = message.split("|");
+            String[] mess = message.split("\\|");
             String guess = mess[1];
             guessChat.appendText(guess);
         }
         else if (message.startsWith("TIME")){
-            String[] mess = message.split("|");
+            String[] mess = message.split("\\|");
             String time = mess[1];
             timerLocation.setText("0:".concat(time));
         }
         else if (message.startsWith("DRAW|" )&& !player.isDrawing()){
-            String[] p = message.split("|");
+            String[] p = message.split("\\|");
 
             double x1 = Double.parseDouble(p[1]);
             double y1 = Double.parseDouble(p[2]);
@@ -153,11 +154,6 @@ public class ClientPlayerController {
             gc.setStroke(color);
             gc.setLineWidth(size);
             gc.strokeLine(x1, y1, x2, y2);
-        }
-        else if (message.startsWith("WORD") && player.isDrawing()){
-            String[] p = message.split("|");
-            String word = p[1];
-            wordToDraw.setText(word);
         }
     }
 
