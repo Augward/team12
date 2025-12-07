@@ -133,4 +133,29 @@ public class ClientPlayerController {
     private void endGameButtonPressed(){
 
     }
+
+    public void receiveMessage(String message){
+        if (message.startsWith("CORRECT ANSWER")){
+            String cor = completeLocation.getText();
+            String[] arr = cor.split("/");
+            int c = Integer.parseInt(arr[0]);
+            c += 1;
+            String mess = String.valueOf(c).concat("/").concat(arr[1]);
+            completeLocation.setText(mess);
+            guessChat.appendText("Correct Guess");
+        }
+        else if (message.startsWith("DRAWER")){
+            guesserPrompt.setVisible(false);
+            wordGuess.setVisible(false);
+            pastGuesses.setVisible(false);
+            canvasShield.setVisible(false);
+        }
+        else if (message.startsWith("GUESSER")){
+            guesserPrompt.setVisible(true);
+            wordGuess.setVisible(true);
+            pastGuesses.setVisible(true);
+            canvasShield.setVisible(true);
+        }
+
+    }
 }
