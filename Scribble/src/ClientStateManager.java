@@ -27,27 +27,27 @@ public class ClientStateManager {
         FXMLLoader lobbyLoader = new FXMLLoader(getClass().getResource("ClientLobbyPanel.fxml"));
         lobbyScene = new Scene(lobbyLoader.load());
         lobbyController = lobbyLoader.getController();
-        lobbyController.setStageManager(this);
+        lobbyController.setStateManager(this);
 
         FXMLLoader playerLoader = new FXMLLoader(getClass().getResource("ClientPlayerPanel.fxml"));
         playerScene = new Scene(playerLoader.load());
         playerController = playerLoader.getController();
-        playerController.setStageManager(this);
+        playerController.setStateManager(this);
 
         FXMLLoader blockLoader = new FXMLLoader(getClass().getResource("ClientBlockPanel.fxml"));
         blockScene = new Scene(blockLoader.load());
         blockController = blockLoader.getController();
-        blockController.setStageManager(this);
+        blockController.setStateManager(this);
 
         FXMLLoader scoreLoader = new FXMLLoader(getClass().getResource("ClientScorePanel.fxml"));
         scoreScene = new Scene(scoreLoader.load());
         scoreController = scoreLoader.getController();
-        scoreController.setStageManager(this);
+        scoreController.setStateManager(this);
 
         FXMLLoader transitionLoader = new FXMLLoader(getClass().getResource("ClientTransitionPanel.fxml"));
         transitionScene = new Scene(transitionLoader.load());
         transitionController = transitionLoader.getController();
-        transitionController.setStageManager(this);
+        transitionController.setStateManager(this);
     }
 
     public void switchToLobby() {
