@@ -1,6 +1,7 @@
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
+import java.util.ArrayList;
 import java.util.Objects;
 
 public class ClientLobbyController {
@@ -10,8 +11,9 @@ public class ClientLobbyController {
     @FXML private Label name9Label;    @FXML private Label name10Label;    @FXML private Label name11Label;    @FXML private Label name12Label;
     @FXML private Label name13Label;    @FXML private Label name14Label;    @FXML private Label name15Label;    @FXML private Label name16Label;
 
+    private final ArrayList<Label> labels = new ArrayList<>(16);
+    
     @FXML private Label waitingForPlayers;
-
 
     @FXML private TextField nameTextField;
     @FXML private Button joinGameButton;
@@ -30,6 +32,15 @@ public class ClientLobbyController {
         this.player = player;
     }
 
+    public void recieveMessage(String message){
+        // Recieve message from server about next action / other actions
+        // Should consistently update lobby
+    }
+
+    public void updateLobby(String message){
+        // Updates the player labels in the lobby, when new players join
+    }
+
     public void setStateManager(ClientStateManager manager){
         stateManager = manager;
     }
@@ -37,9 +48,24 @@ public class ClientLobbyController {
 
     @FXML
     private void initialize(){
-        if (!player.isHost()) {
-            startGameButton.setVisible(false);
-        }
+        labels.add(name1Label);
+        labels.add(name2Label);
+        labels.add(name3Label);
+        labels.add(name4Label);
+        labels.add(name5Label);
+        labels.add(name6Label);
+        labels.add(name7Label);
+        labels.add(name8Label);
+        labels.add(name9Label);
+        labels.add(name10Label);
+        labels.add(name11Label);
+        labels.add(name12Label);
+        labels.add(name13Label);
+        labels.add(name14Label);
+        labels.add(name15Label);
+        labels.add(name16Label);
+
+        startGameButton.setVisible(false);
     }
 
     @FXML
@@ -47,6 +73,21 @@ public class ClientLobbyController {
         String name = nameTextField.getText();
         if (name == null || name.trim().isEmpty()) return;
         client.sendData("JOIN|" + name);
+
+        player.setName(name);
+        if (Objects.equals(labels.get(0).getText(), "Name")) {
+            player.setHost(true);
+            waitingForPlayers.setVisible(false);
+            startGameButton.setVisible(true);
+        }
+
+        for (Label label : labels) {
+            if (!Objects.equals(label.getText(), "Name")) {
+                label.setText(name);
+                label.setVisible(true);
+                break;
+            }
+        }
     }
 
     @FXML
@@ -54,20 +95,11 @@ public class ClientLobbyController {
         if (!Objects.equals(name1Label.getText(), "Name") ||
                 !Objects.equals(name2Label.getText(), "Name") ||
                 !Objects.equals(name3Label.getText(), "Name")) {
-            client.sendData("START|");
+            if (player.isHost()) {
+                client.sendData("START|");
+            }
+        } else {
+            client.sendData("INFO|Not enough players to start");
         }
-    }
-
-
-    public void recieveMessage(String message){
-        if(message.startsWith("LOBBY")){
-
-        } else if(message.equals("START")){
-
-        }
-    }
-
-    public void updateLobby(String message){
-
     }
 }
