@@ -41,7 +41,7 @@ public class Client {
     }
 
     private void connectToServer() throws IOException {
-        client = new Socket(InetAddress.getByName(chatServer), 12345);
+        client = new Socket(InetAddress.getByName(chatServer), 23820);
     }
 
     private void getStreams() throws IOException {

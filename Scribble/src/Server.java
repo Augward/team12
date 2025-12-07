@@ -32,7 +32,7 @@ public class Server {
 
     public void runServer(){
         try{
-            server = new ServerSocket(12345, 100);
+            server = new ServerSocket(23820, 100);
             executorService.execute(this::gameLoop);
             controller.serverInput("Server started.");
 
