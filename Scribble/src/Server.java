@@ -140,7 +140,8 @@ public class Server {
             Random rand = new Random();
             int randNum = rand.nextInt(words.size());
             word = words.get(randNum);
-            broadcast("WORD| ".concat(word));
+            int randPlayer = rand.nextInt(players.size());
+            broadcast("WORD|".concat(String.valueOf(randPlayer)).concat("|").concat(word));
         }catch(IOException  ioException){
             System.err.println("Error reading file");
         }
