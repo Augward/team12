@@ -24,12 +24,12 @@ public class ClientLobbyController {
 
     private Client client;
     private Player player;
+
     private ClientStateManager stateManager;
 
 
-    public void setClient(Client client, Player player) {
+    public void setClient(Client client) {
         this.client = client;
-        this.player = player;
 
         client.setListener(this::receiveMessage);
     }
@@ -60,12 +60,15 @@ public class ClientLobbyController {
         String name = nameTextField.getText().trim();
         if (name.isEmpty() || client == null) return;
 
-        player.setName(name);
+        Player tempPlayer = new Player(name);
+        player = tempPlayer;
+
+        tempPlayer.setName(name);
         waitingForPlayers.setVisible(false);
         int placement = 0;
 
         if (Objects.equals(labels.get(0).getText(), "Name")) {
-            player.setHost(true);
+            tempPlayer.setHost(true);
             startGameButton.setVisible(true);
             placement = 1;
         }
@@ -80,7 +83,7 @@ public class ClientLobbyController {
         }
 
         if (placement != 0) {
-                client.sendData("JOIN|" + name + "|" + placement);
+                client.sendData("JOIN|" + tempPlayer.getClientId() + "|" + name + "|" + placement);
         }
 
         Platform.runLater(new Runnable() {
@@ -105,7 +108,7 @@ public class ClientLobbyController {
 
     public void receiveMessage(String message){
         if (message.startsWith("JOIN|")){
-            // ex: JOIN|Thomas|3
+            // ex: JOIN|12|Thomas
             String[] tempMessage = message.split("|",3);
 
             for (int i = 1; i <= 16; i++){
