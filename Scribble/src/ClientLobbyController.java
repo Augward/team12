@@ -90,22 +90,10 @@ public class ClientLobbyController {
         if (message.startsWith("PLAYERJOIN|")){
             String[] tempMessage = message.split("|",3);
 
-            if (Objects.equals(tempMessage[2], "1") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
-            if (Objects.equals(tempMessage[2], "2") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
-            if (Objects.equals(tempMessage[2], "3") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
-            if (Objects.equals(tempMessage[2], "4") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
-            if (Objects.equals(tempMessage[2], "5") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
-            if (Objects.equals(tempMessage[2], "6") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
-            if (Objects.equals(tempMessage[2], "7") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
-            if (Objects.equals(tempMessage[2], "8") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
-            if (Objects.equals(tempMessage[2], "9") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
-            if (Objects.equals(tempMessage[2], "10") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
-            if (Objects.equals(tempMessage[2], "11") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
-            if (Objects.equals(tempMessage[2], "12") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
-            if (Objects.equals(tempMessage[2], "13") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
-            if (Objects.equals(tempMessage[2], "14") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
-            if (Objects.equals(tempMessage[2], "15") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
-            if (Objects.equals(tempMessage[2], "16") && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
+            for (int i = 1; i <= 16; i++){
+                String j = Integer.toString(i);
+                if (Objects.equals(tempMessage[2], j) && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
+            }
         }
     }
 
