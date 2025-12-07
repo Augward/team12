@@ -72,7 +72,7 @@ public class ClientLobbyController {
         }
 
         if (placement != 0) {
-                client.sendData("JOIN|" + name + "|" + placement);
+                client.sendData(new Message(player.getID, "JOIN|" + name + "|" + placement));
         }
 
         Platform.runLater(() -> { //TODO, check Platform
@@ -87,7 +87,7 @@ public class ClientLobbyController {
                 !Objects.equals(name2Label.getText(), "Name") ||
                 !Objects.equals(name3Label.getText(), "Name")) {
             if (player.isHost()) {
-                client.sendData("START|");
+                client.sendData(new Message(player.getID, "START|"));
             }
         }
     }
