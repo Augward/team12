@@ -63,7 +63,7 @@ public class ClientStateManager {
         client = c;
         player = p;
 
-        lobbyController.setClient(c,p);
+        lobbyController.setClient(c);
         playerController.setClient(c,p);
         scoreController.setClient(c,p);
         blockController.setClient(c);
