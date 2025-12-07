@@ -60,30 +60,25 @@ public class ClientLobbyController {
         String name = nameTextField.getText().trim();
         if (name.isEmpty() || client == null) return;
 
-        Player tempPlayer = new Player(name);
-        player = tempPlayer;
-
-        tempPlayer.setName(name);
+        player = new Player(name);
         waitingForPlayers.setVisible(false);
-        int placement = 0;
 
         if (Objects.equals(labels.get(0).getText(), "Name")) {
-            tempPlayer.setHost(true);
+            player.setHost(true);
             startGameButton.setVisible(true);
-            placement = 1;
         }
 
         for (int i = 0; i < labels.size(); i++) {
             if (labels.get(i).getText().equals("Name")) {
                 labels.get(i).setText("Name");
                 labels.get(i).setVisible(true);
-                placement = i;
+                player.setClientId(i);
                 break;
             }
         }
 
-        if (placement != 0) {
-                client.sendData("JOIN|" + tempPlayer.getClientId() + "|" + name + "|" + placement);
+        if (player.getClientId() != -1) {
+                client.sendData("JOIN|" + player.getClientId() + "|" + name);
         }
 
         Platform.runLater(new Runnable() {
@@ -111,11 +106,10 @@ public class ClientLobbyController {
             // ex: JOIN|12|Thomas
             String[] tempMessage = message.split("|",3);
 
-            for (int i = 1; i <= 16; i++){
-                String j = Integer.toString(i);
-                if (Objects.equals(tempMessage[2], j) && !Objects.equals(labels.get(i-1).getText(), "Name")) {
-                    labels.get(i-1).setText(tempMessage[1]);
-                    labels.get(i-1).setVisible(true);
+            for (int i = 0; i <= 15; i++){
+                if (Objects.equals(tempMessage[1], Integer.toString(i)) && !Objects.equals(labels.get(i).getText(), "Name")) {
+                    labels.get(i).setText(tempMessage[2]);
+                    labels.get(i).setVisible(true);
                 }
 
             }

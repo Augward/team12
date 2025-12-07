@@ -10,6 +10,7 @@ public class Player {
         score = 0;
         isHost = false;
         isDrawing = false;
+        clientId = -1;
     }
 
     public boolean isDrawing() {
