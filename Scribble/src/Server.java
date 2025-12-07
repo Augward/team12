@@ -1,3 +1,5 @@
+import com.sun.jdi.IntegerValue;
+
 import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -16,7 +18,7 @@ public class Server {
     private ArrayList<ClientHandler> clientHandlers = new ArrayList<>();
     private ArrayList<Player> players = new ArrayList<>();
 
-    private ArrayBlockingQueue<Message> messageBank = new ArrayBlockingQueue<>(100);
+    private ArrayBlockingQueue<String> messageBank = new ArrayBlockingQueue<>(100);
 
     private ServerController controller;
 
@@ -63,7 +65,7 @@ public class Server {
     public void gameLoop(){
         while (true) {
             try {
-                Message msg = messageBank.take();
+                String msg = messageBank.take();
                 processMessage(msg);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
@@ -75,26 +77,26 @@ public class Server {
 
     }
 
-    public void processMessage(Message msg){
-        if (msg.content.startsWith("JOIN|")){
+    public void processMessage(String msg){
+        if (msg.startsWith("JOIN|")){
             newPlayer(msg);
-        } else if (msg.content.startsWith("START|")){
+        } else if (msg.startsWith("START|")){
             newRound();
-        } else if (msg.content.startsWith("END|")){
+        } else if (msg.startsWith("END|")){
             endRound();
             roundNumber++;
             if (roundNumber == 3) {
                 endGame();
             }
-        } else if (msg.content.startsWith("JOIN-OK|")){
+        } else if (msg.startsWith("JOIN-OK|")){
 
-        } else if (msg.content.startsWith("DRAW|")){
+        } else if (msg.startsWith("DRAW|")){
 
-        } else if (msg.content.startsWith("GUESS|")){
+        } else if (msg.startsWith("GUESS|")){
 
-        } else if (msg.content.startsWith("CORRECT")) {
+        } else if (msg.startsWith("CORRECT")) {
 
-        } else if (msg.content.startsWith("NEW-ROUND")){
+        } else if (msg.startsWith("NEW-ROUND")){
             newRound();
         }
     }
@@ -106,7 +108,7 @@ public class Server {
     }
 
     public void newPlayer(String msg){
-        ClientHandler handler = clientHandlers.get(msg.clientID - 1);
+        ClientHandler handler = clientHandlers.get(Integer.parseInt(msg.split("|")[1] ));
 
         String name = msg.substring(5);
 
