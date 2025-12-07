@@ -28,6 +28,8 @@ public class Server {
 
     private String word;
 
+    private ArrayList<String> currentJoins = new ArrayList<>();
+
     public Server(ServerController controller) {
         this.controller = controller;
     }
@@ -108,15 +110,23 @@ public class Server {
     }
 
     public void newPlayer(String msg){
-        ClientHandler handler = clientHandlers.get(Integer.parseInt(msg.split("|")[1] ));
+        ClientHandler handler = clientHandlers.get(Integer.parseInt(msg.split("\\|")[1] ));
 
-        String name = msg.substring(5);
+        String name = msg.split("\\|")[2];
 
         controller.serverInput("Player joined: " + name);
 
+        Player temp = new Player(name);
+        temp.setClientId(Integer.parseInt(msg.split("\\|")[1]));
+        players.add(temp);
+        currentJoins.add(msg);
+
         handler.sendData("JOIN-OK|" + name);
 
-        broadcast("LOBBY-UPDATE|" + name);
+        for (String mess : currentJoins){
+            broadcast(mess);
+        }
+
     }
 
     public void newRound() {
