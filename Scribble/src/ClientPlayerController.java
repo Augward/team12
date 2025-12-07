@@ -60,8 +60,6 @@ public class ClientPlayerController {
     @FXML
     public void initialize() throws IOException {
 
-
-
         gc = drawingCanvas.getGraphicsContext2D();
 
         drawingCanvas.setOnMouseClicked(e -> {
@@ -155,6 +153,11 @@ public class ClientPlayerController {
             gc.setStroke(color);
             gc.setLineWidth(size);
             gc.strokeLine(x1, y1, x2, y2);
+        }
+        else if (message.startsWith("WORD") && player.isDrawing()){
+            String[] p = message.split("\\|");
+            String word = p[1];
+            wordToDraw.setText(word);
         }
     }
 

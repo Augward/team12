@@ -56,6 +56,9 @@ public class Client {
         do {
             try{
                 message = (String)  input.readObject();
+                if (listener != null){
+                    listener.accept(message);
+                }
             }
             catch (ClassNotFoundException classNotFoundException) {
 
