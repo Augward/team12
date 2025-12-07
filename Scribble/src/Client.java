@@ -69,8 +69,7 @@ public class Client {
     }
 
     public void sendData(String message) {
-        try
-        {
+        try{
             output.writeObject(message);
             output.flush();
         } catch (IOException e) {

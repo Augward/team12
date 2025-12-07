@@ -4,19 +4,24 @@ import java.util.*;
 
 public class ClientBlockController {
 
+    @FXML private TextArea gameUpdatesView;
+
+
+    private Client client;
+    private Player player;
     private ClientStateManager stateManager;
 
-    @FXML
-    private TextArea gameUpdatesView;
+
+    public void setClient(Client client, Player player) {
+        this.client = client;
+        client.setListener(this::receiveMessage);
+        this.player = player;
+    }
 
     public void setStateManager(ClientStateManager manager) {
         stateManager = manager;
     }
 
-
-    public ClientStateManager getStateManager() {
-        return stateManager;
-    }
 
     private void updateGameUpdates(){
         //Receives live player chat for waiters to enjoy
