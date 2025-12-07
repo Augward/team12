@@ -68,7 +68,7 @@ public class Client {
         }
     }
 
-    private void sendData(String message) {
+    public void sendData(String message) {
         try
         {
             output.writeObject(message);

@@ -1,6 +1,8 @@
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
+import java.util.Objects;
+
 public class ClientLobbyController {
 
     @FXML private Label name1Label;
@@ -20,39 +22,58 @@ public class ClientLobbyController {
     @FXML private Label name15Label;
     @FXML private Label name16Label;
 
-    @FXML
-    private Label waitingForPlayers;
+    @FXML private Label waitingForPlayers;
 
 
-    @FXML
-    private TextField nameTextField;
+    @FXML private TextField nameTextField;
+    @FXML private Button joinGameButton;
 
-    @FXML
-    private Button joinGameButton;
+    @FXML private Button startGameButton;
 
-    @FXML
-    private Button startGameButton;
+    private Client client;
+    private Player player;
+
+
+    public void setClient(Client client, Player player) {
+        this.client = client;
+        client.setListener(this::receiveMessage);
+        this.player = player;
+    }
 
 
     @FXML
     private void initialize(){
-
-    }
-
-    private void hostDetection(){
-        //Detects first client to join and lets them see the button to start.
-        //Start Doesn't work unless 3 players
-        //If host leaves, finds a new host
-    }
-
-    @FXML
-    private void startGameButtonAction(){
-        //Starts the game, can only be clicked and seen by host with 3 - 16 players
+        if (!player.isHost()) {
+            startGameButton.setVisible(false);
+        }
     }
 
     @FXML
     private void joinGameButtonAction(){
-        //If the first player to click, turns of waiting for players label
-        //Turns on label with their name
+        String name = nameTextField.getText();
+        if (name == null || name.trim().isEmpty()) return;
+        client.sendData("JOIN|" + name);
+    }
+
+    @FXML
+    private void startGameButtonAction(){
+        if (!Objects.equals(name1Label.getText(), "Name") ||
+                !Objects.equals(name2Label.getText(), "Name") ||
+                !Objects.equals(name3Label.getText(), "Name")) {
+            client.sendData("START|");
+        }
+    }
+
+
+    public void recieveMessage(String message){
+        if(message.startsWith("LOBBY")){
+
+        } else if(message.equals("START")){
+
+        }
+    }
+
+    public void updateLobby(String message){
+
     }
 }
