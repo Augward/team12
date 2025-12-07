@@ -1,7 +1,8 @@
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class ClientStateManager {
     private Scene lobbyScene;
@@ -18,25 +19,35 @@ public class ClientStateManager {
 
     private Stage mainStage;
 
-    public ClientStateManager(Stage stage){
+    public void setStage(Stage stage){
         mainStage = stage;
-
-        lobbyScene = loadScene("ClientLobbyPanel.fxml");
-        playerScene = loadScene("ClientPlayerPanel");
-        blockScene = loadScene("ClientBlockPanel.fxml");
-        scoreScene = loadScene("ClientScorePanel.fxml");
-        transitionScene = loadScene("ClientTransitionPanel.fxml");
     }
 
-    private Scene loadScene(String fileName) {
-        try
-        {
-            Parent root = FXMLLoader.load(getClass().getResource(fileName));
+    private void loadScenes() throws IOException {
+        FXMLLoader lobbyLoader = new FXMLLoader(getClass().getResource("ClientLobbyPanel.fxml"));
+        lobbyScene = new Scene(lobbyLoader.load());
+        lobbyController = lobbyLoader.getController();
+        lobbyController.setStageManager(this);
 
-            return new Scene(root);
-        } catch (Exception exception){
-            throw new RuntimeException("Failed to load " + fileName);
-        }
+        FXMLLoader playerLoader = new FXMLLoader(getClass().getResource("ClientPlayerPanel.fxml"));
+        playerScene = new Scene(playerLoader.load());
+        playerController = playerLoader.getController();
+        playerController.setStageManager(this);
+
+        FXMLLoader blockLoader = new FXMLLoader(getClass().getResource("ClientBlockPanel.fxml"));
+        blockScene = new Scene(blockLoader.load());
+        blockController = blockLoader.getController();
+        blockController.setStageManager(this);
+
+        FXMLLoader scoreLoader = new FXMLLoader(getClass().getResource("ClientScorePanel.fxml"));
+        scoreScene = new Scene(scoreLoader.load());
+        scoreController = scoreLoader.getController();
+        scoreController.setStageManager(this);
+
+        FXMLLoader transitionLoader = new FXMLLoader(getClass().getResource("ClientTransitionPanel.fxml"));
+        transitionScene = new Scene(transitionLoader.load());
+        transitionController = transitionLoader.getController();
+        transitionController.setStageManager(this);
     }
 
     public void switchToLobby() {
