@@ -34,15 +34,6 @@ public class ClientLobbyController {
         client.setListener(this::receiveMessage);
     }
 
-    private void receiveMessage(String message){
-        // Receive message from server about next action / other actions
-        // Should consistently update lobby
-    }
-
-    public void updateLobby(String message){
-        // Updates the player labels in the lobby, when new players join
-    }
-
     public void setStateManager(ClientStateManager manager){
         stateManager = manager;
     }
@@ -93,5 +84,14 @@ public class ClientLobbyController {
                 client.sendData("START|");
             }
         }
+    }
+
+    private void receiveMessage(String message){
+        // Receive message from server about next action / other actions
+        // Should consistently update lobby
+    }
+
+    public void updateLobby(String message){
+        // Updates the player labels in the lobby, when new players join
     }
 }
