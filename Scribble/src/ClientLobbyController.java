@@ -45,12 +45,20 @@ public class ClientLobbyController {
         labels.add(name5Label);        labels.add(name6Label);        labels.add(name7Label);        labels.add(name8Label);
         labels.add(name9Label);        labels.add(name10Label);        labels.add(name11Label);        labels.add(name12Label);
         labels.add(name13Label);        labels.add(name14Label);        labels.add(name15Label);        labels.add(name16Label);
+
+        for (Label l : labels) {
+            if (l.getText() == null || l.getText().isEmpty()) {
+                l.setText("Name");
+                l.setVisible(false);
+            }
+        }
+        startGameButton.setVisible(false);
     }
 
     @FXML
     private void joinGameButtonAction(){
         String name = nameTextField.getText().trim();
-        if (name.isEmpty()) return;
+        if (name.isEmpty() || client == null) return;
 
         player.setName(name);
         waitingForPlayers.setVisible(false);
@@ -75,9 +83,12 @@ public class ClientLobbyController {
                 client.sendData(new Message(player.getClientId(), "JOIN|" + name + "|" + placement));
         }
 
-        Platform.runLater(() -> { //TODO, check Platform
-            nameTextField.setDisable(true);
-            joinGameButton.setDisable(true);
+        Platform.runLater(new Runnable() {
+            @Override
+            public void run() {
+                nameTextField.setDisable(true);
+                joinGameButton.setDisable(true);
+            }
         });
     }
 
@@ -106,7 +117,12 @@ public class ClientLobbyController {
 
             }
         } else if (message.startsWith("START|")) {
-            Platform.runLater(() -> {stateManager.switchToGame();});
+            Platform.runLater(new Runnable() {
+                @Override
+                public void run() {
+                    stateManager.switchToGame();
+                }
+            });
         }
     }
 }
