@@ -225,11 +225,11 @@ public class Server {
             }
         }
 
-        private void sendData(String message) {
+        private void sendData(Message message) {
             try{
-                output.writeObject("Server " + clientID + ": " + message);
+                output.writeObject("Server " + message.clientID + ": " + message.content);
                 output.flush();
-                controller.serverInput("\nServer " + clientID + ": " + message);
+                controller.serverInput("\nServer " + message.clientID + ": " + message.content);
             } catch (IOException e) {
                 controller.serverInput("\nError writing object");
                 throw new RuntimeException(e);

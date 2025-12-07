@@ -77,7 +77,7 @@ public class Client {
         }
     }
 
-    public void sendData(String message) {
+    public void sendData(Message message) {
         try{
             output.writeObject(message);
             output.flush();

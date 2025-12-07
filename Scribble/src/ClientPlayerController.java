@@ -163,6 +163,6 @@ public class ClientPlayerController {
 
     private void sendDrawMessage(double x1,  double y1, double x2, double y2){
         String mess = String.format("DRAW|%f|%f|%f|%f|%s|%d", x1, y1, x2, y2, brushColor.toString(), brushSize);
-        client.sendData(new Message(player.getID, mess));
+        client.sendData(new Message(player.getClientId(), mess));
     }
 }
