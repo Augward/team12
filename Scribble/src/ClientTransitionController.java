@@ -18,7 +18,7 @@ public class ClientTransitionController {
     }
 
     @FXML
-    private void initialize() {
+    private void initialize() { //TODO why not initializing on start?
         transition();
     }
 
