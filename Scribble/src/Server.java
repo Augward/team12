@@ -16,8 +16,9 @@ public class Server {
     private ExecutorService executorService = Executors.newCachedThreadPool();
 
     private ArrayList<ClientHandler> clientHandlers = new ArrayList<>();
+    private ArrayList<Player> players = new ArrayList<>();
 
-    private ArrayBlockingQueue<Object> messageBank;
+    private ArrayBlockingQueue<Message> messageBank;
 
     private ServerController controller;
 
@@ -65,18 +66,51 @@ public class Server {
         }
     }
 
-    public void processMessage(){
+    private void handleJoin(String message){
 
     }
 
-    public void broadcast(String message){
-        for (Player p : playerList){
-            p.send(message);
+    public void processMessage(){
+        try{
+            Message msg = messageBank.take();
+
+            if (msg.content.startsWith("JOIN|")){
+                newPlayer(msg);
+            }
+
+            if (msg.content.startsWith("START|")){
+                newRound();
+            }
+
+            if (msg.content.startsWith("END|")){
+                endRound();
+                roundNumber++;
+                if (roundNumber == 3) {
+                    endGame();
+                }
+            }
+
+        } catch (InterruptedException e){
+            Thread.currentThread().interrupt();
         }
     }
 
-    public void individualMessage(){
+    public void broadcast(String message){
+        for (ClientHandler handler : clientHandlers){
+            handler.sendData(message);
+        }
+    }
 
+    public void newPlayer(Message msg){
+        ClientHandler handler = clientHandlers.get(msg.clientID - 1);
+
+        String name = msg.content;
+
+        controller.serverInput("Player joined: " + name);
+
+        handler.sendData("JOIN-OK|" + name);
+
+        broadcast("LOBBY-UPDATE|" + name);
     }
 
     public void newRound(){
@@ -96,6 +130,7 @@ public class Server {
         private ObjectOutputStream output;
         private Socket connection;
         private int clientID;
+        private Player player;
         private boolean isRunning = false;
 
         public ClientHandler(int counter) {
@@ -145,10 +180,13 @@ public class Server {
             do{
                 try{
                     message = (String) input.readObject();
+                    messageBank.put(new Message(clientID, message));
                     controller.serverInput("\n" + clientID + " " + message);
                 }
                 catch (ClassNotFoundException classNotFoundException) {
                     controller.serverInput("\nUnknown object type received");
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
                 }
             } while (!message.equals("CLIENT: TERMINATE"));
 
