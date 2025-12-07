@@ -8,6 +8,6 @@ public class ClientBlockController {
     private TextArea gameUpdatesView;
 
     private void updateGameUpdates(){
-
+        //Receives live player chat for waiters to enjoy
     }
 }
