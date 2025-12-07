@@ -103,7 +103,8 @@ public class ClientLobbyController {
         }
     }
 
-    public void receiveMessage(String message){
+    public void receiveMessage(Message messageAll){
+        String message = messageAll.content;
         if (message.startsWith("JOIN|")){
             // ex: JOIN|Thomas|3
             String[] tempMessage = message.split("|",3);

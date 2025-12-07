@@ -22,8 +22,9 @@ public class ClientScoreController {
         this.player = player;
     }
 
-    public void receiveMessage(String message){
-
+    public void receiveMessage(Message messageAll){
+        String message = messageAll.content;
+        if (message.equals("SERVER: TERMINATE")){}
     }
 
     public void setStateManager(ClientStateManager manager) {
@@ -31,11 +32,16 @@ public class ClientScoreController {
     }
 
 
+    public void initialize(){
+        checkPlayerScores();
+    }
+
     @FXML private void checkPlayerScores() {
         //Updates the player placement list and first place person
     }
 
     private void endResults() {
-        //Turns visible the final results and winner for end page
+        finalResults.setVisible(true);
+        winnerLabel.setVisible(true);
     }
 }

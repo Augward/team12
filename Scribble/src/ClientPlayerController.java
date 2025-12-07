@@ -106,13 +106,14 @@ public class ClientPlayerController {
 
     }
 
-    public void receiveMessage(String message){
+    public void receiveMessage(Message messageAll){
+        String message = messageAll.content;
         if (message.startsWith("CORRECT ANSWER")){
             String cor = completeLocation.getText();
-            String[] arr = cor.split("/");
+            String[] arr = cor.split("|");
             int c = Integer.parseInt(arr[0]);
             c += 1;
-            String mess = String.valueOf(c).concat("/").concat(arr[1]);
+            String mess = String.valueOf(c).concat("|").concat(arr[1]);
             completeLocation.setText(mess);
             guessChat.appendText("Correct Guess");
         }
@@ -131,17 +132,17 @@ public class ClientPlayerController {
             player.setDrawing(false);
         }
         else if (message.startsWith("GUESS")){
-            String[] mess = message.split("\\|");
+            String[] mess = message.split("|");
             String guess = mess[1];
             guessChat.appendText(guess);
         }
         else if (message.startsWith("TIME")){
-            String[] mess = message.split("\\|");
+            String[] mess = message.split("|");
             String time = mess[1];
             timerLocation.setText("0:".concat(time));
         }
         else if (message.startsWith("DRAW|" )&& !player.isDrawing()){
-            String[] p = message.split("\\|");
+            String[] p = message.split("|");
 
             double x1 = Double.parseDouble(p[1]);
             double y1 = Double.parseDouble(p[2]);
@@ -155,7 +156,7 @@ public class ClientPlayerController {
             gc.strokeLine(x1, y1, x2, y2);
         }
         else if (message.startsWith("WORD") && player.isDrawing()){
-            String[] p = message.split("\\|");
+            String[] p = message.split("|");
             String word = p[1];
             wordToDraw.setText(word);
         }
