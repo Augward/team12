@@ -21,13 +21,18 @@ public class ClientLobbyController {
     @FXML private Label name16Label;
 
     @FXML
+    private Label waitingForPlayers;
+
+
+    @FXML
     private TextField nameTextField;
+
+    @FXML
+    private Button joinGameButton;
 
     @FXML
     private Button startGameButton;
 
-    @FXML
-    private Button joinGameButton;
 
     @FXML
     private void initialize(){
@@ -36,17 +41,18 @@ public class ClientLobbyController {
 
     private void hostDetection(){
         //Detects first client to join and lets them see the button to start.
-        //Doesn't work unless 3 players
+        //Start Doesn't work unless 3 players
         //If host leaves, finds a new host
     }
 
     @FXML
     private void startGameButtonAction(){
-
+        //Starts the game, can only be clicked and seen by host with 3 - 16 players
     }
 
     @FXML
     private void joinGameButtonAction(){
-
+        //If the first player to click, turns of waiting for players label
+        //Turns on label with their name
     }
 }

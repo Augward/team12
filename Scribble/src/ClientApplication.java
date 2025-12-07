@@ -8,7 +8,7 @@ import java.util.Objects;
 public class ClientApplication extends Application {
 
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("ClientBlockPanel.fxml")));
+        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("ClientLobbyPanel.fxml")));
 
         Scene scene = new Scene(root);
 
