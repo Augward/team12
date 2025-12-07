@@ -29,7 +29,7 @@ public class ClientStateManager {
         mainStage = stage;
     }
 
-    private void loadScenes() throws IOException {
+    public void loadScenes() throws IOException {
         FXMLLoader lobbyLoader = new FXMLLoader(getClass().getResource("ClientLobbyPanel.fxml"));
         lobbyScene = new Scene(lobbyLoader.load());
         lobbyController = lobbyLoader.getController();
