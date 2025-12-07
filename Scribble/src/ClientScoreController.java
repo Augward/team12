@@ -4,6 +4,8 @@ import javafx.scene.control.*;
 
 public class ClientScoreController {
 
+    private ClientStateManager stateManager;
+
     @FXML
     private ListView<String> playerPlacementList;
 
@@ -17,6 +19,9 @@ public class ClientScoreController {
     @FXML
     private Label winnerLabel;
 
+    public void setStateManager(ClientStateManager manager) {
+        stateManager = manager;
+    }
 
     @FXML private void checkPlayerScores() {
         //Updates the player placement list and first place person

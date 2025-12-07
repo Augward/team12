@@ -32,12 +32,17 @@ public class ClientLobbyController {
 
     private Client client;
     private Player player;
+    private ClientStateManager stateManager;
 
 
     public void setClient(Client client, Player player) {
         this.client = client;
         client.setListener(this::receiveMessage);
         this.player = player;
+    }
+
+    public void setStateManager(ClientStateManager manager){
+        stateManager = manager;
     }
 
 

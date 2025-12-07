@@ -9,6 +9,8 @@ import java.util.*;
 
 public class ClientPlayerController {
 
+    private ClientStateManager stateManager;
+
     @FXML private Button blackButton;
     @FXML private Button blueButton;
     @FXML private Button purpleButton;
@@ -68,6 +70,10 @@ public class ClientPlayerController {
     private Color brushColor = Color.BLACK;
     private GraphicsContext gc;
     private int brushSize = 3;
+
+    public void setStateManager(ClientStateManager manager) {
+        stateManager = manager;
+    }
 
     @FXML
     public void initialize() throws IOException {
