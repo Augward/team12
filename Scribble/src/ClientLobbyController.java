@@ -51,28 +51,34 @@ public class ClientLobbyController {
     private void joinGameButtonAction(){
         String name = nameTextField.getText().trim();
         if (name.isEmpty()) return;
-        client.sendData("JOIN|" + name);
 
         player.setName(name);
+        waitingForPlayers.setVisible(false);
+        int placement = 0;
+
+        if (Objects.equals(labels.get(0).getText(), "Name")) {
+            player.setHost(true);
+            startGameButton.setVisible(true);
+            placement = 1;
+        }
+
+        for (int i = 0; i < labels.size(); i++) {
+            if (labels.get(i).getText().equals("Name")) {
+                labels.get(i).setText("Name");
+                labels.get(i).setVisible(true);
+                placement = i;
+                break;
+            }
+        }
+
+        if (placement != 0) {
+                client.sendData("JOIN|" + name + "|" + placement);
+        }
 
         Platform.runLater(() -> { //TODO, check Platform
             nameTextField.setDisable(true);
             joinGameButton.setDisable(true);
         });
-
-        if (Objects.equals(labels.get(0).getText(), "Name")) {
-            player.setHost(true);
-            startGameButton.setVisible(true);
-        }
-
-        waitingForPlayers.setVisible(false);
-        for (Label label : labels) {
-            if (!Objects.equals(label.getText(), "Name")) {
-                label.setText(name);
-                label.setVisible(true);
-                break;
-            }
-        }
     }
 
     @FXML
@@ -87,13 +93,16 @@ public class ClientLobbyController {
     }
 
     public void receiveMessage(String message){
-        if (message.startsWith("PLAYERJOIN|")){
+        if (message.startsWith("JOIN|")){
+            // ex: JOIN|Thomas|3
             String[] tempMessage = message.split("|",3);
 
             for (int i = 1; i <= 16; i++){
                 String j = Integer.toString(i);
                 if (Objects.equals(tempMessage[2], j) && !Objects.equals(name1Label.getText(), "Name")) {name1Label.setText(tempMessage[1]);}
             }
+        } else if (message.startsWith("START|")) {
+            
         }
     }
 }

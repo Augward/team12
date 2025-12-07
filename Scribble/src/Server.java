@@ -1,7 +1,4 @@
-import java.io.EOFException;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
+import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
@@ -9,6 +6,7 @@ import java.util.List;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.Random;
 
 public class Server {
     private ServerSocket server;
@@ -25,6 +23,8 @@ public class Server {
     private int roundNumber = 0;
     private int counter = 1;
     private int clientsActive = 0;
+
+    private String word;
 
     public Server(ServerController controller) {
         this.controller = controller;
@@ -117,8 +117,20 @@ public class Server {
         broadcast("LOBBY-UPDATE|" + name);
     }
 
-    public void newRound(){
-
+    public void newRound() {
+        try {
+            BufferedReader bfr = new BufferedReader(new FileReader("Scribble/resources/words.txt"));
+            ArrayList<String> words = new ArrayList<>();
+            String line;
+            while ((line = bfr.readLine()) != null) {
+                words.add(line);
+            }
+            Random rand = new Random();
+            int randNum = rand.nextInt(words.size());
+            word = words.get(randNum);
+        }catch(IOException  ioException){
+            System.err.println("Error reading file");
+        }
     }
 
     public void endRound(){

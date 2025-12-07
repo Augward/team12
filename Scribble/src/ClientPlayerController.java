@@ -59,15 +59,8 @@ public class ClientPlayerController {
 
     @FXML
     public void initialize() throws IOException {
-        BufferedReader bfr = new BufferedReader(new FileReader("Scribble/resources/words.txt"));
-        ArrayList<String> words = new ArrayList<>();
-        String line;
-        while((line = bfr.readLine()) != null){
-            words.add(line);
-        }
-        Random rand = new Random();
-        int randNum = rand.nextInt(words.size());
-        wordToDraw.setText(words.get(randNum));
+
+
 
         gc = drawingCanvas.getGraphicsContext2D();
 
