@@ -8,11 +8,11 @@ import java.util.Objects;
 public class ClientApplication extends Application {
 
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("ClientPlayerPanel.fxml")));
+        ClientStateManager stateManager = new ClientStateManager();
+        stateManager.setStage(stage);
+        stateManager.loadScenes();
+        stateManager.switchToLobby();
 
-        Scene scene = new Scene(root);
-
-        stage.setScene(scene);
         stage.show();
     }
 }
