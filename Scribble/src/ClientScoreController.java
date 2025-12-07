@@ -22,8 +22,7 @@ public class ClientScoreController {
         this.player = player;
     }
 
-    public void receiveMessage(Message messageAll){
-        String message = messageAll.content;
+    public void receiveMessage(String message){
         if (message.equals("SERVER: TERMINATE")){}
     }
 

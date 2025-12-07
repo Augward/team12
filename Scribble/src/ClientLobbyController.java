@@ -80,7 +80,7 @@ public class ClientLobbyController {
         }
 
         if (placement != 0) {
-                client.sendData(new Message(player.getClientId(), "JOIN|" + name + "|" + placement));
+                client.sendData("JOIN|" + name + "|" + placement);
         }
 
         Platform.runLater(new Runnable() {
@@ -98,13 +98,12 @@ public class ClientLobbyController {
                 !Objects.equals(name2Label.getText(), "Name") ||
                 !Objects.equals(name3Label.getText(), "Name")) {
             if (player.isHost()) {
-                client.sendData(new Message(player.getClientId(), "START|"));
+                client.sendData("START|");
             }
         }
     }
 
-    public void receiveMessage(Message messageAll){
-        String message = messageAll.content;
+    public void receiveMessage(String message){
         if (message.startsWith("JOIN|")){
             // ex: JOIN|Thomas|3
             String[] tempMessage = message.split("|",3);

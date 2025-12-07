@@ -105,10 +105,10 @@ public class Server {
         }
     }
 
-    public void newPlayer(Message msg){
+    public void newPlayer(String msg){
         ClientHandler handler = clientHandlers.get(msg.clientID - 1);
 
-        String name = msg.content.substring(5);
+        String name = msg.substring(5);
 
         controller.serverInput("Player joined: " + name);
 
@@ -197,7 +197,7 @@ public class Server {
             do{
                 try{
                     message = (String) input.readObject();
-                    messageBank.put(new Message(clientID, message));
+                    messageBank.put(message);
                     controller.serverInput("\n" + clientID + " " + message);
                 }
                 catch (ClassNotFoundException classNotFoundException) {
@@ -225,11 +225,11 @@ public class Server {
             }
         }
 
-        private void sendData(Message message) {
+        private void sendData(String message) {
             try{
-                output.writeObject("Server " + message.clientID + ": " + message.content);
+                output.writeObject("Server " + clientID + ": " + message);
                 output.flush();
-                controller.serverInput("\nServer " + message.clientID + ": " + message.content);
+                controller.serverInput("\nServer " + clientID + ": " + message);
             } catch (IOException e) {
                 controller.serverInput("\nError writing object");
                 throw new RuntimeException(e);

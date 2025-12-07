@@ -106,8 +106,7 @@ public class ClientPlayerController {
 
     }
 
-    public void receiveMessage(Message messageAll){
-        String message = messageAll.content;
+    public void receiveMessage(String message){
         if (message.startsWith("CORRECT ANSWER")){
             String cor = completeLocation.getText();
             String[] arr = cor.split("|");
@@ -164,6 +163,6 @@ public class ClientPlayerController {
 
     private void sendDrawMessage(double x1,  double y1, double x2, double y2){
         String mess = String.format("DRAW|%f|%f|%f|%f|%s|%d", x1, y1, x2, y2, brushColor.toString(), brushSize);
-        client.sendData(new Message(player.getClientId(), mess));
+        client.sendData(mess);
     }
 }
