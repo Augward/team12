@@ -3,6 +3,7 @@ public class Player {
     private int score;
     private boolean isHost;
     private boolean isDrawing;
+    private int clientId;
 
     public Player(String name) {
         this.name = name;
@@ -41,5 +42,13 @@ public class Player {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public void setClientId(int clientId) {
+        this.clientId = clientId;
+    }
+
+    public int getClientId() {
+        return clientId;
     }
 }
