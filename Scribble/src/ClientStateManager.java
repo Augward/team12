@@ -3,7 +3,13 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-
+/**
+ * ClientStateManager controls which UI screen is currently shown to a user.
+ * It loads all FXML files once at startup, stores their controllers and Scenes, and allows any controller to switch screens
+ * using the switchTo methods below.
+ *
+ * Controllers don't change scenes themselves, they use their ClientStateManager member variable to call the methods.
+ */
 public class ClientStateManager {
     private Scene lobbyScene;
     private Scene playerScene;
