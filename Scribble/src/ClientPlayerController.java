@@ -1,6 +1,7 @@
 import javafx.fxml.FXML;
 import javafx.scene.canvas.*;
 import javafx.scene.control.*;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import java.io.*;
 import java.util.ArrayList;
@@ -31,6 +32,9 @@ public class ClientPlayerController {
 
     @FXML
     private Canvas drawingCanvas;
+
+    @FXML
+    private AnchorPane canvasShield;
 
 
     @FXML
@@ -68,7 +72,7 @@ public class ClientPlayerController {
 
     @FXML
     public void initialize() throws IOException {
-        BufferedReader bfr = new BufferedReader(new FileReader("../resources/words.txt"));
+        BufferedReader bfr = new BufferedReader(new FileReader("Scribble/resources/words.txt"));
         ArrayList<String> words = new ArrayList<>();
         String line;
         while((line = bfr.readLine()) != null){

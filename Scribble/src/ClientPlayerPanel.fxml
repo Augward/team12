@@ -39,6 +39,7 @@
                </font></TextArea>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: white;" GridPane.columnIndex="3" GridPane.rowIndex="1" />
             <Canvas fx:id="drawingCanvas" height="500.0" width="500.0" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+            <AnchorPane fx:id="canvasShield" style="-fx-background-color: transparent;" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
             <TextArea fx:id="scoreBoard" editable="false" layoutX="10.0" layoutY="10.0" prefHeight="550.0" prefWidth="200.0" promptText="Live Score Board" GridPane.columnIndex="5" GridPane.rowIndex="1">
                <font>
                   <Font size="18.0" />
@@ -53,7 +54,7 @@
                 <RowConstraints prefHeight="40.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Button fx:id="endGameButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#endGameButtonPressed" prefHeight="30.0" prefWidth="250.0" style="-fx-background-color: red;" text="Host End Game" textAlignment="CENTER" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                  <Button fx:id="endGameButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#endGameButtonPressed" prefHeight="30.0" prefWidth="250.0" style="-fx-background-color: red;" text="Host End Game" textAlignment="CENTER" visible="false" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                      <font>
                         <Font size="15.0" />
                      </font>
