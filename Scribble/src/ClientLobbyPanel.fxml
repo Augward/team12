@@ -186,7 +186,7 @@
                   <Font name="Comic Sans MS" size="28.0" />
                </font>
             </Label>
-            <Button fx:id="startGameButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#startGameButtonAction" prefHeight="100.0" prefWidth="450.0" text="Host Start Game" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER">
+            <Button fx:id="startGameButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#startGameButtonAction" prefHeight="100.0" prefWidth="450.0" style="-fx-background-color: #E5F3FD;" text="Host Start Game" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER">
                <font>
                   <Font name="Comic Sans MS" size="48.0" />
                </font>

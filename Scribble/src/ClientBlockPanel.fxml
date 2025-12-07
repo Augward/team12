@@ -48,7 +48,7 @@
                 <RowConstraints maxHeight="-Infinity" prefHeight="50.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <TextArea fx:id="gameUpdatesView" editable="false" promptText="Waiting for Game Updates..." wrapText="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                  <TextArea fx:id="gameUpdatesView" editable="false" promptText="Waiting for Game Updates..." style="-fx-skin: #E5F3FD;" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                      <font>
                         <Font name="Comic Sans MS" size="18.0" />
                      </font>
