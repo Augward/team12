@@ -25,8 +25,22 @@ public class ClientStateManager {
 
     private Stage mainStage;
 
+    private Client client;
+    private Player player;
+
     public void setStage(Stage stage){
         mainStage = stage;
+    }
+
+    public void setClient(Client c, Player p){
+        client = c;
+        player = p;
+
+        lobbyController.setClient(c,p);
+        playerController.setClient(c,p);
+        scoreController.setClient(c,p);
+        blockController.setClient(c);
+
     }
 
     public void loadScenes() throws IOException {
