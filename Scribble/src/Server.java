@@ -18,11 +18,9 @@ public class Server {
     private ArrayList<ClientHandler> clientHandlers = new ArrayList<>();
     private ArrayList<Player> players = new ArrayList<>();
 
-    private ArrayBlockingQueue<Message> messageBank;
+    private ArrayBlockingQueue<Message> messageBank = new ArrayBlockingQueue<>(100);
 
     private ServerController controller;
-
-    private List<Player> playerList;
 
     private int roundNumber = 0;
     private int counter = 1;
@@ -35,6 +33,8 @@ public class Server {
     public void runServer(){
         try{
             server = new ServerSocket(12345, 100);
+            executorService.execute(this::gameLoop);
+            controller.serverInput("Server started.");
 
             while (true) {
                 try {
@@ -62,7 +62,12 @@ public class Server {
 
     public void gameLoop(){
         while (true) {
-            processMessage();
+            try {
+                Message msg = messageBank.take();
+                processMessage(msg);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
         }
     }
 
@@ -70,28 +75,27 @@ public class Server {
 
     }
 
-    public void processMessage(){
-        try{
-            Message msg = messageBank.take();
-
-            if (msg.content.startsWith("JOIN|")){
-                newPlayer(msg);
+    public void processMessage(Message msg){
+        if (msg.content.startsWith("JOIN|")){
+            newPlayer(msg);
+        } else if (msg.content.startsWith("START|")){
+            newRound();
+        } else if (msg.content.startsWith("END|")){
+            endRound();
+            roundNumber++;
+            if (roundNumber == 3) {
+                endGame();
             }
+        } else if (msg.content.startsWith("JOIN-OK|")){
 
-            if (msg.content.startsWith("START|")){
-                newRound();
-            }
+        } else if (msg.content.startsWith("DRAW|")){
 
-            if (msg.content.startsWith("END|")){
-                endRound();
-                roundNumber++;
-                if (roundNumber == 3) {
-                    endGame();
-                }
-            }
+        } else if (msg.content.startsWith("GUESS|")){
 
-        } catch (InterruptedException e){
-            Thread.currentThread().interrupt();
+        } else if (msg.content.startsWith("CORRECT")) {
+
+        } else if (msg.content.startsWith("NEW-ROUND")){
+            newRound();
         }
     }
 
@@ -104,7 +108,7 @@ public class Server {
     public void newPlayer(Message msg){
         ClientHandler handler = clientHandlers.get(msg.clientID - 1);
 
-        String name = msg.content;
+        String name = msg.content.substring(5);
 
         controller.serverInput("Player joined: " + name);
 
