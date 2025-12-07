@@ -38,6 +38,7 @@ public class ClientPlayerController {
     private Color brushColor = Color.BLACK;
     private GraphicsContext gc;
     private int brushSize = 3;
+    private double prevX, prevY;
 
 
     private Client client;
@@ -69,19 +70,21 @@ public class ClientPlayerController {
         wordToDraw.setText(words.get(randNum));
 
         gc = drawingCanvas.getGraphicsContext2D();
-        gc.setLineWidth(brushSize);
 
         drawingCanvas.setOnMouseClicked(e -> {
-            gc.setStroke(brushColor);
-            gc.beginPath();
-            gc.moveTo(e.getX(), e.getY());
-            gc.stroke();
+            prevX = e.getX();
+            prevY = e.getY();
         });
 
         drawingCanvas.setOnMouseDragged(e -> {
+            double x = e.getX();
+            double y = e.getY();
+
             gc.setStroke(brushColor);
-            gc.lineTo(e.getX(), e.getY());
-            gc.stroke();
+            gc.setLineWidth(brushSize);
+            gc.strokeLine(prevX, prevY, x, y);
+            sendDrawMessage(prevX, prevY, x, y);
+
         });
     }
 
@@ -149,12 +152,14 @@ public class ClientPlayerController {
             wordGuess.setVisible(false);
             pastGuesses.setVisible(false);
             canvasShield.setVisible(false);
+            player.setDrawing(true);
         }
         else if (message.startsWith("GUESSER")){
             guesserPrompt.setVisible(true);
             wordGuess.setVisible(true);
             pastGuesses.setVisible(true);
             canvasShield.setVisible(true);
+            player.setDrawing(false);
         }
         else if (message.startsWith("GUESS")){
             String[] mess = message.split(":");
@@ -166,5 +171,24 @@ public class ClientPlayerController {
             String time = mess[1];
             timerLocation.setText("0:".concat(time));
         }
+        else if (message.startsWith("DRAW|" )&& !player.isDrawing()){
+            String[] p = message.split("\\|");
+
+            double x1 = Double.parseDouble(p[1]);
+            double y1 = Double.parseDouble(p[2]);
+            double x2 = Double.parseDouble(p[3]);
+            double y2 = Double.parseDouble(p[4]);
+
+            Color color = Color.web(p[5]);
+            int size = Integer.parseInt(p[6]);
+            gc.setStroke(color);
+            gc.setLineWidth(size);
+            gc.strokeLine(x1, y1, x2, y2);
+        }
+    }
+
+    private void sendDrawMessage(double x1,  double y1, double x2, double y2){
+        String mess = String.format("DRAW|%f|%f|%f|%f|%s|%d", x1, y1, x2, y2, brushColor.toString(), brushSize);
+        client.sendData(mess);
     }
 }
