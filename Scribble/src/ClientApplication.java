@@ -13,15 +13,19 @@ public class ClientApplication extends Application {
     public void start(Stage stage) throws Exception {
         Client client = new Client("localhost");
         Player player = new Player("");
-
         executorService.execute(client::runClient);
 
 
         ClientStateManager stateManager = new ClientStateManager();
         stateManager.setStage(stage);
         stateManager.loadScenes();
-        stateManager.switchToLobby();
+        stateManager.setClient(client, player);
 
+        stateManager.switchToLobby();
         stage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
     }
 }
