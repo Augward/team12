@@ -96,9 +96,4 @@ public class ClientLobbyController {
             }
         }
     }
-
-    private void updateLobby(String message){
-        // Updates the player labels in the lobby, when new players join
-
-    }
 }
