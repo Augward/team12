@@ -22,6 +22,10 @@ public class ClientScoreController {
         this.player = player;
     }
 
+    private void receiveMessage(String message){
+
+    }
+
     public void setStateManager(ClientStateManager manager) {
         stateManager = manager;
     }

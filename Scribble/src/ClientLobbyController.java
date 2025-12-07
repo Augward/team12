@@ -34,8 +34,8 @@ public class ClientLobbyController {
         client.setListener(this::receiveMessage);
     }
 
-    public void recieveMessage(String message){
-        // Recieve message from server about next action / other actions
+    private void receiveMessage(String message){
+        // Receive message from server about next action / other actions
         // Should consistently update lobby
     }
 
