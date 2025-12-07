@@ -7,7 +7,8 @@ import java.net.Socket;
 import java.util.function.Consumer;
 
 /**
- * Client handles the client side of the server-client relationship. It is responsible for sending
+ * Client handles the client side of the server-client relationship. It is responsible for connecting to the server,
+ * sending messages, receiving messages, and forwarding incoming messages to a listener.
  */
 public class Client {
     private ObjectOutputStream output;
@@ -18,7 +19,7 @@ public class Client {
     private Consumer<String> listener;
 
     /**
-     * Basic constructor for CLient
+     * Basic constructor for Client
      * @param host the name of the server being connected to
      */
     public Client(String host){
@@ -76,7 +77,8 @@ public class Client {
     }
 
     /**
-     * processConnection reads in objects until it is told to stop with the SERVER TERMINATE tag.
+     * processConnection reads in objects from the server. Each received string is forwarded to the listener. The loop ends
+     * when the client Handler sends SERVER| TERMINATE;
      * @throws IOException if there is a connection disruption between the client and client handler.
      */
     private void processConnection() throws IOException {
