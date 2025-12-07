@@ -11,29 +11,29 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="500.0" prefWidth="500.0" style="-fx-background-color: #1368CE;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ServerController">
+<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="500.0" prefWidth="500.0" style="-fx-background-color: #1368CE;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ServerController">
    <children>
-      <GridPane alignment="CENTER" prefHeight="500.0" prefWidth="500.0">
+      <GridPane alignment="CENTER" prefHeight="500.0" prefWidth="500.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columnConstraints>
             <ColumnConstraints hgrow="SOMETIMES" prefWidth="20.0" />
-          <ColumnConstraints hgrow="SOMETIMES" prefWidth="460.0" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" prefWidth="460.0" />
             <ColumnConstraints hgrow="SOMETIMES" prefWidth="20.0" />
         </columnConstraints>
         <rowConstraints>
             <RowConstraints prefHeight="20.0" vgrow="SOMETIMES" />
-          <RowConstraints prefHeight="360.0" vgrow="SOMETIMES" />
-          <RowConstraints prefHeight="100.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="-Infinity" prefHeight="360.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="-Infinity" prefHeight="100.0" vgrow="SOMETIMES" />
             <RowConstraints prefHeight="20.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <GridPane gridLinesVisible="true" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <GridPane GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
               <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" prefWidth="460.0" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" prefWidth="460.0" />
               </columnConstraints>
               <rowConstraints>
-                <RowConstraints prefHeight="50.0" vgrow="SOMETIMES" />
-                <RowConstraints prefHeight="260.0" vgrow="SOMETIMES" />
-                <RowConstraints prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="-Infinity" prefHeight="50.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="-Infinity" prefHeight="270.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="-Infinity" prefHeight="40.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
                   <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #46178F;" />
@@ -42,11 +42,11 @@
                         <Font size="36.0" />
                      </font>
                   </Label>
-                  <TextArea fx:id="serverLogs" prefHeight="240.0" prefWidth="460.0" promptText="Waiting..." GridPane.rowIndex="1" />
-                  <TextField fx:id="serverEntry" alignment="CENTER" onKeyTyped="#serverInput" promptText="Text Input for Server Entry" GridPane.rowIndex="2" />
+                  <TextArea fx:id="serverLogs" prefHeight="240.0" prefWidth="460.0" promptText="Waiting..." style="-fx-background-color: #E5F3FD;" GridPane.rowIndex="1" />
+                  <TextField fx:id="serverEntry" alignment="CENTER" onKeyTyped="#serverInput" promptText="Text Input for Server Entry" style="-fx-background-color: #E5F3FD;" GridPane.rowIndex="2" />
                </children>
             </GridPane>
-            <GridPane GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <GridPane GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
               <columnConstraints>
                   <ColumnConstraints hgrow="SOMETIMES" prefWidth="150.0" />
                 <ColumnConstraints hgrow="SOMETIMES" prefWidth="150.0" />

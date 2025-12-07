@@ -1,6 +1,7 @@
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.input.KeyEvent;
 
 public class ServerController {
 
@@ -31,6 +32,11 @@ public class ServerController {
 
     @FXML
     private void radioUpdate() {
+        //Game is intiially set to live, but can be paused (blocks inputs and timer) or ended.
+
+    }
+
+    public void serverInput(KeyEvent keyEvent) {
 
     }
 }
