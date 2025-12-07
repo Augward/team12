@@ -32,17 +32,6 @@ public class ClientStateManager {
         mainStage = stage;
     }
 
-    public void setClient(Client c, Player p){
-        client = c;
-        player = p;
-
-        lobbyController.setClient(c,p);
-        playerController.setClient(c,p);
-        scoreController.setClient(c,p);
-        blockController.setClient(c);
-
-    }
-
     public void loadScenes() throws IOException {
         FXMLLoader lobbyLoader = new FXMLLoader(getClass().getResource("ClientLobbyPanel.fxml"));
         lobbyScene = new Scene(lobbyLoader.load());
@@ -68,6 +57,17 @@ public class ClientStateManager {
         transitionScene = new Scene(transitionLoader.load());
         transitionController = transitionLoader.getController();
         transitionController.setStateManager(this);
+    }
+
+    public void setClient(Client c, Player p){
+        client = c;
+        player = p;
+
+        lobbyController.setClient(c,p);
+        playerController.setClient(c,p);
+        scoreController.setClient(c,p);
+        blockController.setClient(c);
+
     }
 
     public void switchToLobby() {
