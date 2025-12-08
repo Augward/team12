@@ -1,3 +1,4 @@
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.*;
@@ -154,53 +155,57 @@ public class ClientPlayerController {
      * @param message the string sent from the server
      */
     public void receiveMessage(String message){
-        if (message.startsWith("CORRECT ANSWER")){ // if someone's guess is correct
-            String cor = completeLocation.getText(); //
-            int c = Integer.parseInt(cor.split("/")[0]);
-            c += 1;
-            String mess = String.valueOf(c).concat("|").concat(cor.split("/")[1]);
-            completeLocation.setText(mess);
-            guessChat.appendText("Correct Guess");
-        }
-        else if (message.startsWith("WORD") && Integer.parseInt(message.split("\\|")[1]) == player.getClientId()){ // if you are the drawer
-            guesserPrompt.setVisible(false); // hide all guess UI from the drawer
-            wordGuess.setVisible(false);
-            pastGuesses.setVisible(false);
-            canvasShield.setVisible(false);
-            player.setDrawing(true); // set their player boolean to true
-            wordToDraw.setText(message.split("\\|")[2]); // and put the word to draw on the TextField
-        }
-        else if (message.startsWith("WORD")){ // if a user is a guesser
-            guesserPrompt.setVisible(true); // show all guess UI to the guessers
-            wordGuess.setVisible(true);
-            pastGuesses.setVisible(true);
-            canvasShield.setVisible(true);
-            player.setDrawing(false); // set their player drawing boolean to false
-        }
-        else if (message.startsWith("GUESS")){ // if someone made a guess
-            String[] mess = message.split("\\|");
-            String guess = mess[1];
-            guessChat.appendText(guess); // add the guess to the guessChat
-        }
-        else if (message.startsWith("TIME")){ // if the timer decrements
-            String[] mess = message.split("\\|");
-            String time = mess[1];
-            timerLocation.setText("0:".concat(time)); // decrement the timer
-        }
-        else if (message.startsWith("DRAW|" ) && !player.isDrawing()){ // drawing update for other players
-            String[] p = message.split("\\|");
+        Platform.runLater(new Runnable() { // all within runnable to avoid race condition
+            @Override
+            public void run() {
+                if (message.startsWith("CORRECT ANSWER")) { // if someone's guess is correct
+                    String cor = completeLocation.getText(); //
+                    int c = Integer.parseInt(cor.split("/")[0] + 1);
+                    String mess = String.valueOf(c).concat("|").concat(cor.split("/")[1]);
+                    completeLocation.setText(mess);
+                    guessChat.appendText("Correct Guess");
+                } else if (message.startsWith("WORD") && Integer.parseInt(message.split("\\|")[1]) == player.getClientId()) { // if you are the drawer
+                    guesserPrompt.setVisible(false); // hide all guess UI from the drawer
+                    wordGuess.setVisible(false);
+                    pastGuesses.setVisible(false);
+                    canvasShield.setVisible(false);
+                    player.setDrawing(true); // set their player boolean to true
+                    drawingCanvas.setDisable(false);// allows user to draw
+                    gc.clearRect(0,0, drawingCanvas.getWidth(),drawingCanvas.getHeight()); // clears the canvas for the next drawer
+                    wordToDraw.setText(message.split("\\|")[2]); // and put the word to draw on the TextField
+                } else if (message.startsWith("WORD")) { // if a user is a guesser
+                    guesserPrompt.setVisible(true); // show all guess UI to the guessers
+                    wordGuess.setVisible(true);
+                    pastGuesses.setVisible(true);
+                    canvasShield.setVisible(true);
+                    player.setDrawing(false); // set their player drawing boolean to false
+                    drawingCanvas.setDisable(true); // disables mouse drawing for guessers
+                } else if (message.startsWith("GUESS")) { // if someone made a guess
+                    String[] mess = message.split("\\|");
+                    String guess = mess[1];
+                    guessChat.appendText(guess); // add the guess to the guessChat
+                } else if (message.startsWith("TIME")) { // if the timer decrements
+                    String[] mess = message.split("\\|");
+                    String time = mess[1];
+                    timerLocation.setText("0:".concat(time)); // decrement the timer
+                } else if (message.startsWith("DRAW|") && !player.isDrawing()) { // drawing update for other players
+                    String[] p = message.split("\\|");
 
-            double x1 = Double.parseDouble(p[1]);
-            double y1 = Double.parseDouble(p[2]);
-            double x2 = Double.parseDouble(p[3]);
-            double y2 = Double.parseDouble(p[4]);
+                    double x1 = Double.parseDouble(p[1]);
+                    double y1 = Double.parseDouble(p[2]);
+                    double x2 = Double.parseDouble(p[3]);
+                    double y2 = Double.parseDouble(p[4]);
 
-            Color color = Color.web(p[5]);
-            int size = Integer.parseInt(p[6]);
-            gc.setStroke(color);
-            gc.setLineWidth(size);
-            gc.strokeLine(x1, y1, x2, y2);
-        }
+                    Color color = Color.web(p[5]);
+                    int size = Integer.parseInt(p[6]);
+                    gc.setStroke(color);
+                    gc.setLineWidth(size);
+                    gc.strokeLine(x1, y1, x2, y2);
+                } else if (message.startsWith("END")) {
+                    stateManager.switchToScore();
+                }
+            }
+        });
     }
 
     /**
