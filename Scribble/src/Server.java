@@ -51,11 +51,7 @@ public class Server {
                     clientsActive++;
 
                     executorService.execute(handler);
-                    handler.sendData("ID|".concat(String.valueOf(counter)));
-                    System.out.println(String.valueOf(counter));
-                    if (counter == 0){
-                        handler.sendData("HOST");
-                    }
+
                 }
                 catch (EOFException eofException){
                     controller.serverInput("\nServer terminated connection");
