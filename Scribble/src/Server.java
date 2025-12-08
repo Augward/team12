@@ -49,6 +49,7 @@ public class Server {
 
                     handler.waitForConnection();
                     clientsActive++;
+                    handler.sendData("ID|".concat(String.valueOf(counter)));
 
                     executorService.execute(handler);
                 }
@@ -125,7 +126,7 @@ public class Server {
         currentJoins.add(msg);
         scores.put(name, 0);
 
-        handler.sendData("JOIN-OK|" + name);
+        //handler.sendData("JOIN-OK|" + name);
 
         for (String mess : currentJoins){
             broadcast(mess);

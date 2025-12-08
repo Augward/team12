@@ -36,6 +36,8 @@ public class ClientLobbyController {
 
     private ClientStateManager stateManager;
 
+    private int id;
+
     /**
      * SetClient takes a client input and assigns it to the controllers member client
      * @param client the desired client
@@ -78,7 +80,8 @@ public class ClientLobbyController {
 
         player = new Player(name);
         waitingForPlayers.setVisible(false);
-
+        player.setClientId(id);
+/*
         if (Objects.equals(labels.get(0).getText(), "Name")) {
             player.setHost(true);
             startGameButton.setVisible(true);
@@ -92,7 +95,7 @@ public class ClientLobbyController {
                 break;
             }
         }
-
+*/
 
         if (player.getClientId() != -1) {
             client.sendData("JOIN|" + player.getClientId() + "|" + name);
@@ -138,6 +141,8 @@ public class ClientLobbyController {
                     stateManager.switchToGame();
                 }
             });
+        } else if(message.startsWith("ID")){
+            id = Integer.parseInt(message.split("\\|")[1]);
         }
     }
 }
