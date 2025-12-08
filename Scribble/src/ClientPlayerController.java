@@ -109,10 +109,9 @@ public class ClientPlayerController {
     public void receiveMessage(String message){
         if (message.startsWith("CORRECT ANSWER")){
             String cor = completeLocation.getText();
-            String[] arr = cor.split("\\|");
-            int c = Integer.parseInt(arr[0]);
+            int c = Integer.parseInt(cor.split("/")[0]);
             c += 1;
-            String mess = String.valueOf(c).concat("|").concat(arr[1]);
+            String mess = String.valueOf(c).concat("|").concat(cor.split("/")[1]);
             completeLocation.setText(mess);
             guessChat.appendText("Correct Guess");
         }

@@ -3,12 +3,10 @@ import com.sun.jdi.IntegerValue;
 import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.Random;
 
 public class Server {
     private ServerSocket server;
@@ -29,6 +27,10 @@ public class Server {
     private String word;
 
     private ArrayList<String> currentJoins = new ArrayList<>();
+
+    private int timeLeft = 30;
+
+    private Map<String, Integer> scores = new HashMap<>();
 
     public Server(ServerController controller) {
         this.controller = controller;
@@ -95,7 +97,7 @@ public class Server {
         } else if (msg.startsWith("DRAW|")){
 
         } else if (msg.startsWith("GUESS|")){
-
+            processGuess(msg);
         } else if (msg.startsWith("CORRECT")) {
 
         } else if (msg.startsWith("NEW-ROUND")){
@@ -120,6 +122,7 @@ public class Server {
         temp.setClientId(Integer.parseInt(msg.split("\\|")[1]));
         players.add(temp);
         currentJoins.add(msg);
+        scores.put(name, 0);
 
         handler.sendData("JOIN-OK|" + name);
 
@@ -153,6 +156,26 @@ public class Server {
 
     public void endGame(){
 
+    }
+
+    public void processGuess(String msg){
+        String guess = msg.split("\\|")[2];
+        guess = guess.toLowerCase();
+        if (guess.equals(word)){
+            broadcast("CORRECT ANSWER");
+            String name = " ";
+            for (Player player : players){
+                if (player.getClientId() == Integer.parseInt(msg.split("\\|")[1])){
+                    name =  player.getName();
+                    break;
+                }
+            }
+            int score = scores.get(name);
+            score += timeLeft;
+            scores.replace(name, score);
+        }else{
+            broadcast("GUESS|".concat(guess));
+        }
     }
 
     private class ClientHandler implements Runnable {
