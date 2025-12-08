@@ -58,7 +58,7 @@ public class ClientStateManager {
         FXMLLoader blockLoader = new FXMLLoader(getClass().getResource("ClientBlockPanel.fxml"));
         blockScene = new Scene(blockLoader.load());
         blockController = blockLoader.getController();
-        blockController.setStateManager(this);
+
 
         FXMLLoader scoreLoader = new FXMLLoader(getClass().getResource("ClientScorePanel.fxml"));
         scoreScene = new Scene(scoreLoader.load());
@@ -77,7 +77,7 @@ public class ClientStateManager {
 
         lobbyController.setClient(c);
         playerController.setClient(c,p);
-        scoreController.setClient(c,p);
+        scoreController.setClient(c);
         blockController.setClient(c);
 
     }
