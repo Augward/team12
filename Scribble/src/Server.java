@@ -151,7 +151,10 @@ public class Server {
     }
 
     public void endRound(){
-
+        Set<String> keys = scores.keySet();
+        for (String key : keys) {
+            broadcast("SCORE|".concat(key).concat("|").concat(String.valueOf(scores.get(key))));
+        }
     }
 
     public void endGame(){
