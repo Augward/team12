@@ -78,13 +78,21 @@ public class ClientLobbyController {
         String name = nameTextField.getText().trim();
         if (name.isEmpty() || client == null) return;
 
+        Platform.runLater(new Runnable() {
+            @Override
+            public void run() {
+                nameTextField.setDisable(true);
+                joinGameButton.setDisable(true);
+            }
+        });
+
         player = new Player(name);
         waitingForPlayers.setVisible(false);
 
-        if (Objects.equals(labels.get(0).getText(), "Name")) {
-            player.setHost(true);
-            startGameButton.setVisible(true);
-        }
+//        if (Objects.equals(labels.get(0).getText(), "Name")) {
+//            player.setHost(true);
+//            startGameButton.setVisible(true);
+//        }
 
         for (int i = 0; i < labels.size(); i++) {
             if (labels.get(i).getText().equals("Name")) {
@@ -95,18 +103,9 @@ public class ClientLobbyController {
             }
         }
 
-
         if (player.getClientId() != -1) {
             client.sendData("JOIN|" + player.getClientId() + "|" + name);
         }
-
-        Platform.runLater(new Runnable() {
-            @Override
-            public void run() {
-                nameTextField.setDisable(true);
-                joinGameButton.setDisable(true);
-            }
-        });
     }
 
     @FXML
@@ -140,6 +139,10 @@ public class ClientLobbyController {
                     stateManager.switchToGame();
                 }
             });
+        }
+        if (message.startsWith("HOST")) {
+            startGameButton.setVisible(true);
+
         }
     }
 }

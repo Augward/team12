@@ -94,7 +94,7 @@ public class Server {
                 endGame();
                 broadcast("END");
             }
-        } else if (msg.startsWith("JOIN-OK|")){
+        } else if (msg.startsWith("CONNECTED|")){
 
         } else if (msg.startsWith("DRAW|")){
             broadcast(msg);
@@ -117,21 +117,27 @@ public class Server {
         ClientHandler handler = clientHandlers.get(Integer.parseInt(msg.split("\\|")[1]));
 
         String name = msg.split("\\|")[2];
+        int ID = Integer.parseInt(msg.split("\\|")[1]);
 
         controller.serverInput("Player joined: " + name);
 
         Player temp = new Player(name);
-        temp.setClientId(Integer.parseInt(msg.split("\\|")[1]));
+
+        if (ID == 0) {
+            handler.sendData("HOST");
+            temp.setHost(true);
+        }
+
+        temp.setClientId(ID);
         players.add(temp);
-        currentJoins.add(msg);
+        currentJoins.add(msg.split("\\|")[0] + "|" + ID + "|" + name);
         scores.put(name, 0);
 
-        handler.sendData("JOIN-OK|" + name);
+        //handler.sendData("CONNECTED|" + name);
 
         for (String mess : currentJoins){
             broadcast(mess);
         }
-
     }
 
     public void newRound() {
