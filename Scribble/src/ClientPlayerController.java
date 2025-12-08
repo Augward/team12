@@ -1,3 +1,4 @@
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.*;
 import javafx.scene.control.*;
@@ -155,6 +156,14 @@ public class ClientPlayerController {
             gc.setLineWidth(size);
             gc.strokeLine(x1, y1, x2, y2);
         }
+    }
+
+    @FXML void guessInput(ActionEvent event){
+        String temp = wordGuess.getText();
+        wordGuess.clear();
+
+        pastGuesses.appendText("\n" + temp);
+        guessChat.appendText("\n" + temp);
     }
 
     private void sendDrawMessage(double x1,  double y1, double x2, double y2){
