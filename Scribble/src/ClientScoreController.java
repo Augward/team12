@@ -22,14 +22,12 @@ public class ClientScoreController {
     private PauseTransition nextRoundTimer;
 
     private Client client;
-    //private Player player;
     private ClientStateManager stateManager;
 
 
-    public void setClient(Client client, Player player) {
+    public void setClient(Client client) {
         this.client = client;
         client.setListener(this::receiveMessage);
-        //this.player = player;
     }
 
     public void receiveMessage(String message) {
