@@ -5,12 +5,7 @@ public class ClientBlockController {
 
     @FXML private TextArea gameUpdatesView;
 
-
-    private Client client;
-
-
     public void setClient(Client client) {
-        this.client = client;
         client.setListener(this::receiveMessage);
     }
 
