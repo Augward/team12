@@ -104,6 +104,7 @@ public class ClientPlayerController {
     @FXML
     private void endGameButtonPressed(){
         client.sendData("END");
+        stateManager.switchToScore();
     }
 
     public void receiveMessage(String message){
