@@ -6,8 +6,14 @@ import java.util.concurrent.*;
  * ClientApplication is what the user actually runs to create a client to play the pictionary game.
  */
 public class ClientApplication extends Application {
+
     private final ExecutorService executorService = Executors.newCachedThreadPool(); // CachedThreadPool used for running the client
 
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+    @Override
     public void start(Stage stage) throws Exception {
         Client client = new Client("172.17.83.30"); // A new client instance is created with the hostname
         Player player = new Player(""); // a new player is instantiated with a blank name
@@ -21,9 +27,5 @@ public class ClientApplication extends Application {
 
         stateManager.switchToLobby(); // stateManager then switches to the lobby panel, as that is what a user will see upon first joining the game
         stage.show(); // and finally present it to the user
-    }
-
-    public static void main(String[] args) {
-        launch(args);
     }
 }
