@@ -70,7 +70,7 @@ public class ClientLobbyController {
 
         for (int i = 0; i < labels.size(); i++) {
             if (labels.get(i).getText().equals("Name")) {
-                labels.get(i).setText("Name");
+                labels.get(i).setText(name);
                 labels.get(i).setVisible(true);
                 player.setClientId(i);
                 break;
@@ -93,8 +93,8 @@ public class ClientLobbyController {
     @FXML
     private void startGameButtonAction(){
         if (!Objects.equals(name1Label.getText(), "Name") ||
-                !Objects.equals(name2Label.getText(), "Name") ||
-                !Objects.equals(name3Label.getText(), "Name")) {
+                Objects.equals(name2Label.getText(), "Name") ||
+                Objects.equals(name3Label.getText(), "Name")) {
             if (player.isHost()) {
                 client.sendData("START");
             }

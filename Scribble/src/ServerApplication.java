@@ -12,17 +12,26 @@ public class ServerApplication extends Application {
     }
 
     @Override
-    public void start(Stage primaryStage) throws IOException{
-        FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("ServerPanel.fxml"));
+    public void start(Stage primaryStage) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/ServerPanel.fxml"));
         Parent root = loader.load();
-        Server serv = new Server(loader.getController());
+
+        ServerController controller = loader.getController();
+        Server serv = new Server(controller);
+
         Scene scene = new Scene(root);
         primaryStage.setTitle("Server");
         primaryStage.setScene(scene);
         primaryStage.show();
 
-
+        // Avoid freezing the JavaFX thread
+        new Thread(new Runnable() { //TODO
+            @Override
+            public void run() {
+                serv.runServer();
+            }
+        }).start();
     }
+
 
 }
