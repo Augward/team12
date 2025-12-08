@@ -36,6 +36,8 @@ public class ClientLobbyController {
 
     private ClientStateManager stateManager;
 
+    private int id;
+
 
     /**
      * SetClient takes a client input and assigns it to the controllers member client
@@ -80,11 +82,11 @@ public class ClientLobbyController {
         player = new Player(name);
         waitingForPlayers.setVisible(false);
 
-        if (Objects.equals(labels.get(0).getText(), "Name")) {
+       /* if (Objects.equals(labels.get(0).getText(), "Name")) {
             player.setHost(true);
             startGameButton.setVisible(true);
         }
-
+*/
         for (int i = 0; i < labels.size(); i++) {
             if (labels.get(i).getText().equals("Name")) {
                 labels.get(i).setText(name);
@@ -95,6 +97,7 @@ public class ClientLobbyController {
         }
 
 
+        player.setClientId(id);
         if (player.getClientId() != -1) {
             client.sendData("JOIN|" + player.getClientId() + "|" + name);
         }
@@ -121,7 +124,7 @@ public class ClientLobbyController {
     }
 
     public void receiveMessage(String message){
-        if (message.startsWith("JOIN")){
+        if (message.startsWith("JOIN|")){
             // ex: JOIN|12|Thomas
             String[] tempMessage = message.split("\\|",3);
 
@@ -139,6 +142,10 @@ public class ClientLobbyController {
                     stateManager.switchToGame();
                 }
             });
+        } else if (message.startsWith("ID")){
+            id = Integer.parseInt(message.split("\\|")[1]);
+        } else if (message.equals("HOST")){
+            startGameButton.setVisible(true);
         }
     }
 }

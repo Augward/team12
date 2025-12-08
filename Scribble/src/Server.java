@@ -51,6 +51,11 @@ public class Server {
                     clientsActive++;
 
                     executorService.execute(handler);
+                    handler.sendData("ID|".concat(String.valueOf(counter)));
+                    System.out.println(String.valueOf(counter));
+                    if (counter == 0){
+                        handler.sendData("HOST");
+                    }
                 }
                 catch (EOFException eofException){
                     controller.serverInput("\nServer terminated connection");
@@ -113,7 +118,7 @@ public class Server {
     }
 
     public void newPlayer(String msg){
-        ClientHandler handler = clientHandlers.get(Integer.parseInt(msg.split("\\|")[1] ));
+        ClientHandler handler = clientHandlers.get(Integer.parseInt(msg.split("\\|")[1]));
 
         String name = msg.split("\\|")[2];
 
