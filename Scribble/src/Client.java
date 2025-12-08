@@ -1,9 +1,5 @@
-import java.io.EOFException;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.net.InetAddress;
-import java.net.Socket;
+import java.io.*;
+import java.net.*;
 import java.util.function.Consumer;
 
 /**
@@ -14,7 +10,7 @@ public class Client {
     private ObjectOutputStream output;
     private ObjectInputStream input;
     private String message = "";
-    private String chatServer;
+    private final String chatServer;
     private Socket client;
     private Consumer<String> listener;
 
@@ -23,7 +19,6 @@ public class Client {
      * @param host the name of the server being connected to
      */
     public Client(String host){
-
         chatServer = host;
     }
 
@@ -37,7 +32,7 @@ public class Client {
             getStreams();
             processConnection();
         }
-        catch (EOFException eofException) {
+        catch (EOFException ignored) {
 
         }
         catch (IOException ioException) {
@@ -89,7 +84,7 @@ public class Client {
                     listener.accept(message);
                 }
             }
-            catch (ClassNotFoundException classNotFoundException) {
+            catch (ClassNotFoundException ignored) {
 
             }
         } while (!message.equals("SERVER: TERMINATE"));

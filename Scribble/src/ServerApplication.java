@@ -1,14 +1,14 @@
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.scene.Parent;
+import javafx.scene.*;
 import javafx.stage.Stage;
 import java.io.IOException;
+import java.util.concurrent.*;
+
 public class ServerApplication extends Application {
 
     public static void main(String[] args) {
         launch(args);
-
     }
 
     @Override
@@ -24,13 +24,9 @@ public class ServerApplication extends Application {
         primaryStage.setScene(scene);
         primaryStage.show();
 
-        // Avoid freezing the JavaFX thread
-        new Thread(new Runnable() { //TODO
-            @Override
-            public void run() {
-                serv.runServer();
-            }
-        }).start();
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+
+        executor.submit(serv::runServer);
     }
 
 

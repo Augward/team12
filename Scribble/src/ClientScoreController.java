@@ -19,14 +19,10 @@ public class ClientScoreController {
 
     private final ArrayList<ScoreEntry> orderedScores = new ArrayList<>();
 
-    private PauseTransition nextRoundTimer;
-
-    private Client client;
     private ClientStateManager stateManager;
 
 
     public void setClient(Client client) {
-        this.client = client;
         client.setListener(this::receiveMessage);
     }
 
@@ -113,8 +109,8 @@ public class ClientScoreController {
     }
 
     private void initiateNextRoundTransition() {
-        nextRoundTimer = new PauseTransition(Duration.seconds(5));
-        nextRoundTimer.setOnFinished(new EventHandler<ActionEvent>() {
+        PauseTransition nextRoundTimer = new PauseTransition(Duration.seconds(5));
+        nextRoundTimer.setOnFinished(new EventHandler<>() {
             @Override
             public void handle(ActionEvent event) {
                 stateManager.switchToGame();
