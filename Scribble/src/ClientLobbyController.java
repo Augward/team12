@@ -79,9 +79,23 @@ public class ClientLobbyController {
         player = new Player(name);
         waitingForPlayers.setVisible(false);
 
+        if (Objects.equals(labels.get(0).getText(), "Name")) {
+            player.setHost(true);
+            startGameButton.setVisible(true);
+        }
+
+        for (int i = 0; i < labels.size(); i++) {
+            if (labels.get(i).getText().equals("Name")) {
+                labels.get(i).setText(name);
+                labels.get(i).setVisible(true);
+                player.setClientId(i);
+                break;
+            }
+        }
+
 
         if (player.getClientId() != -1) {
-                client.sendData("JOIN|" + name);
+            client.sendData("JOIN|" + player.getClientId() + "|" + name);
         }
 
         Platform.runLater(new Runnable() {
@@ -124,8 +138,6 @@ public class ClientLobbyController {
                     stateManager.switchToGame();
                 }
             });
-        }else if (message.startsWith("HOST")){
-            startGameButton.setVisible(true);
         }
     }
 }
