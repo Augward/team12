@@ -18,7 +18,6 @@ public class ClientStateManager {
     private Scene playerScene;
     private Scene blockScene;
     private Scene scoreScene;
-    private Scene transitionScene;
 
     /**
      * Create handlers for all the scenes
@@ -27,7 +26,6 @@ public class ClientStateManager {
     private ClientPlayerController playerController;
     private ClientBlockController blockController;
     private ClientScoreController scoreController;
-    private ClientTransitionController transitionController;
 
     private Stage mainStage;
 
@@ -66,11 +64,6 @@ public class ClientStateManager {
         scoreScene = new Scene(scoreLoader.load());
         scoreController = scoreLoader.getController();
         scoreController.setStateManager(this);
-
-        FXMLLoader transitionLoader = new FXMLLoader(getClass().getResource("ClientTransitionPanel.fxml"));
-        transitionScene = new Scene(transitionLoader.load());
-        transitionController = transitionLoader.getController();
-        transitionController.setStateManager(this);
     }
 
     /**
@@ -106,9 +99,5 @@ public class ClientStateManager {
 
     public void switchToScore() {
         mainStage.setScene(scoreScene);
-    }
-
-    public void switchToTransition() {
-        mainStage.setScene(transitionScene);
     }
 }
