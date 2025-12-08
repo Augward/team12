@@ -8,6 +8,10 @@ import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+/**
+ * The Server class manages client connections, message routing,
+ * player registration, round control, and overall game state.
+ */
 public class Server {
     private ServerSocket server;
 
@@ -32,10 +36,19 @@ public class Server {
 
     private Map<String, Integer> scores = new HashMap<>();
 
+    /**
+     * Creates a new server instance attached to a ServerController,
+     * which receives and displays server-side log messages.
+     *
+     * @param controller the UI controller used for logging
+     */
     public Server(ServerController controller) {
         this.controller = controller;
     }
-
+    /**
+     * Starts the server, accepts incoming connections, and
+     * launches each client handler in its own thread.
+     */
     public void runServer(){
         try{
             server = new ServerSocket(23820, 100);
@@ -66,7 +79,10 @@ public class Server {
             ioException.printStackTrace();
         }
     }
-
+    /**
+     * Continuously processes messages pulled from the message queue.
+     * Runs indefinitely in its own thread.
+     */
     public void gameLoop(){
         while (true) {
             try {
@@ -77,11 +93,11 @@ public class Server {
             }
         }
     }
-
-    private void handleJoin(String message){
-
-    }
-
+    /**
+     * Processes a single incoming protocol message and routes it
+     * to the appropriate handler.
+     * @param msg the message received from a client
+     */
     public void processMessage(String msg){
         if (msg.startsWith("JOIN|")){
             newPlayer(msg);
@@ -91,7 +107,6 @@ public class Server {
             endRound();
             roundNumber++;
             if (roundNumber == 3) {
-                endGame();
                 broadcast("END");
             }
         } else if (msg.startsWith("CONNECTED|")){
@@ -106,13 +121,20 @@ public class Server {
             newRound();
         }
     }
-
+    /**
+     * Sends a message to all currently connected clients.
+     * @param message the message to broadcast
+     */
     public void broadcast(String message){
         for (ClientHandler handler : clientHandlers){
             handler.sendData(message);
         }
     }
-
+    /**
+     * Registers a new player into the server and informs all clients.
+     *
+     * @param msg a JOIN message formatted as "JOIN|ID|NAME"
+     */
     public void newPlayer(String msg){
         ClientHandler handler = clientHandlers.get(Integer.parseInt(msg.split("\\|")[1]));
 
@@ -139,7 +161,10 @@ public class Server {
             broadcast(mess);
         }
     }
-
+    /**
+     * Starts a new drawing/guessing round by selecting a random word
+     * and a random player to be the drawer.
+     */
     public void newRound() {
         try {
             BufferedReader bfr = new BufferedReader(new FileReader("Scribble/resources/words.txt"));
@@ -157,7 +182,9 @@ public class Server {
             System.err.println("Error reading file");
         }
     }
-
+    /**
+     * Ends the current round and sends updated scores to all clients.
+     */
     public void endRound(){
         Set<String> keys = scores.keySet();
         for (String key : keys) {
@@ -165,10 +192,12 @@ public class Server {
         }
     }
 
-    public void endGame(){
-
-    }
-
+    /**
+     * Processes a guess received from a client. If correct, awards
+     * points based on remaining time and notifies all players.
+     *
+     * @param msg the guess message formatted as "GUESS|ID|WORD"
+     */
     public void processGuess(String msg){
         String guess = msg.split("\\|")[2];
         guess = guess.toLowerCase();
