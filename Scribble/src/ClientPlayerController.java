@@ -162,6 +162,8 @@ public class ClientPlayerController {
         String temp = wordGuess.getText();
         wordGuess.clear();
 
+        client.sendData("GUESS|" + player.getClientId() + "|" + temp);
+
         pastGuesses.appendText("\n" + temp);
         guessChat.appendText("\n" + temp);
     }
