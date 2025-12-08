@@ -14,7 +14,7 @@ public class ClientApplication extends Application {
     private final ExecutorService executorService = Executors.newCachedThreadPool(); // CachedThreadPool used for running the client
 
     public void start(Stage stage) throws Exception {
-        Client client = new Client("localhost"); // A new client instance is created with the hostname
+        Client client = new Client("172.17.83.30"); // A new client instance is created with the hostname
         Player player = new Player(""); // a new player is instantiated with a blank name
         executorService.execute(client::runClient); // the client is added to the threadpool and is executed
 
