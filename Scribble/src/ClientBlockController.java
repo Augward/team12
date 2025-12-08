@@ -24,6 +24,6 @@ public class ClientBlockController {
             gameUpdatesView.appendText(message.split("|",2)[1]);
         } else if (message.startsWith("CLEAR|")) {
             gameUpdatesView.clear();
-        }
+        } else if (message.startsWith(""));
     }
 }
