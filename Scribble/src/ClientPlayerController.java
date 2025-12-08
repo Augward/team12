@@ -154,40 +154,40 @@ public class ClientPlayerController {
      * @param message the string sent from the server
      */
     public void receiveMessage(String message){
-        if (message.startsWith("CORRECT ANSWER")){
-            String cor = completeLocation.getText();
+        if (message.startsWith("CORRECT ANSWER")){ // if someone's guess is correct
+            String cor = completeLocation.getText(); //
             int c = Integer.parseInt(cor.split("/")[0]);
             c += 1;
             String mess = String.valueOf(c).concat("|").concat(cor.split("/")[1]);
             completeLocation.setText(mess);
             guessChat.appendText("Correct Guess");
         }
-        else if (message.startsWith("WORD") && Integer.parseInt(message.split("\\|")[1]) == player.getClientId()){
-            guesserPrompt.setVisible(false);
+        else if (message.startsWith("WORD") && Integer.parseInt(message.split("\\|")[1]) == player.getClientId()){ // if you are the drawer
+            guesserPrompt.setVisible(false); // hide all guess UI from the drawer
             wordGuess.setVisible(false);
             pastGuesses.setVisible(false);
             canvasShield.setVisible(false);
-            player.setDrawing(true);
-            wordToDraw.setText(message.split("\\|")[2]);
+            player.setDrawing(true); // set their player boolean to true
+            wordToDraw.setText(message.split("\\|")[2]); // and put the word to draw on the TextField
         }
-        else if (message.startsWith("WORD") && Integer.parseInt(message.split("\\|")[1]) != player.getClientId()){
-            guesserPrompt.setVisible(true);
+        else if (message.startsWith("WORD")){ // if a user is a guesser
+            guesserPrompt.setVisible(true); // show all guess UI to the guessers
             wordGuess.setVisible(true);
             pastGuesses.setVisible(true);
             canvasShield.setVisible(true);
-            player.setDrawing(false);
+            player.setDrawing(false); // set their player drawing boolean to false
         }
-        else if (message.startsWith("GUESS")){
+        else if (message.startsWith("GUESS")){ // if someone made a guess
             String[] mess = message.split("\\|");
             String guess = mess[1];
-            guessChat.appendText(guess);
+            guessChat.appendText(guess); // add the guess to the guessChat
         }
-        else if (message.startsWith("TIME")){
+        else if (message.startsWith("TIME")){ // if the timer decrements
             String[] mess = message.split("\\|");
             String time = mess[1];
-            timerLocation.setText("0:".concat(time));
+            timerLocation.setText("0:".concat(time)); // decrement the timer
         }
-        else if (message.startsWith("DRAW|" ) && !player.isDrawing()){
+        else if (message.startsWith("DRAW|" ) && !player.isDrawing()){ // drawing update for other players
             String[] p = message.split("\\|");
 
             double x1 = Double.parseDouble(p[1]);
