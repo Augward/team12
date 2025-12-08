@@ -78,7 +78,7 @@ public class ClientLobbyController {
         }
 
         if (player.getClientId() != -1) {
-                client.sendData("JOIN\\|" + player.getClientId() + "\\|" + name);
+                client.sendData("JOIN|" + player.getClientId() + "|" + name);
         }
 
         Platform.runLater(new Runnable() {
