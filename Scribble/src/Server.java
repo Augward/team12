@@ -96,7 +96,7 @@ public class Server {
         } else if (msg.startsWith("JOIN-OK|")){
 
         } else if (msg.startsWith("DRAW|")){
-
+            broadcast(msg);
         } else if (msg.startsWith("GUESS|")){
             processGuess(msg);
         } else if (msg.startsWith("CORRECT")) {
