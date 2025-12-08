@@ -4,6 +4,9 @@ import javafx.scene.Scene;
 import javafx.scene.Parent;
 import javafx.stage.Stage;
 import java.io.IOException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 public class ServerApplication extends Application {
 
     public static void main(String[] args) {
@@ -24,13 +27,9 @@ public class ServerApplication extends Application {
         primaryStage.setScene(scene);
         primaryStage.show();
 
-        // Avoid freezing the JavaFX thread
-        new Thread(new Runnable() { //TODO
-            @Override
-            public void run() {
-                serv.runServer();
-            }
-        }).start();
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+
+        executor.submit(serv::runServer);
     }
 
 
