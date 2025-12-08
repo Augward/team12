@@ -86,11 +86,12 @@ public class Server {
             newPlayer(msg);
         } else if (msg.startsWith("START|")){
             newRound();
-        } else if (msg.startsWith("END|")){
+        } else if (msg.startsWith("END")){
             endRound();
             roundNumber++;
             if (roundNumber == 3) {
                 endGame();
+                broadcast("END");
             }
         } else if (msg.startsWith("JOIN-OK|")){
 

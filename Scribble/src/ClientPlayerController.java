@@ -103,7 +103,7 @@ public class ClientPlayerController {
 
     @FXML
     private void endGameButtonPressed(){
-
+        client.sendData("END");
     }
 
     public void receiveMessage(String message){
