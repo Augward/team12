@@ -39,7 +39,6 @@ public class ClientPlayerController {
     @FXML private TextField timerLocation;
     @FXML private TextField completeLocation;
 
-    @FXML private Label drawerPrompt;
     @FXML private Label guesserPrompt;
 
     @FXML private TextField wordToDraw;
