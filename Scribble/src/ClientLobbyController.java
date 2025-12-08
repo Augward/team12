@@ -93,10 +93,11 @@ public class ClientLobbyController {
     @FXML
     private void startGameButtonAction(){
         if (!Objects.equals(name1Label.getText(), "Name") ||
-                Objects.equals(name2Label.getText(), "Name") ||
+                !Objects.equals(name2Label.getText(), "Name") ||
                 Objects.equals(name3Label.getText(), "Name")) {
             if (player.isHost()) {
                 client.sendData("START");
+                stateManager.switchToGame();
             }
         }
     }
