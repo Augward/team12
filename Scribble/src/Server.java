@@ -267,9 +267,9 @@ public class Server {
 
         private void sendData(String message) {
             try{
-                output.writeObject("Server " + clientID + ": " + message);
+                output.writeObject(message);
                 output.flush();
-                controller.serverInput("\nServer " + clientID + ": " + message);
+                controller.serverInput(message);
             } catch (IOException e) {
                 controller.serverInput("\nError writing object");
                 throw new RuntimeException(e);
