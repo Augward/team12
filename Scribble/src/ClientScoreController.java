@@ -1,6 +1,10 @@
+import javafx.animation.PauseTransition;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.util.Duration;
 
 import java.util.ArrayList;
 
@@ -15,16 +19,17 @@ public class ClientScoreController {
 
     private final ArrayList<ScoreEntry> orderedScores = new ArrayList<>();
 
+    private PauseTransition nextRoundTimer;
 
     private Client client;
-    private Player player;
+    //private Player player;
     private ClientStateManager stateManager;
 
 
     public void setClient(Client client, Player player) {
         this.client = client;
         client.setListener(this::receiveMessage);
-        this.player = player;
+        //this.player = player;
     }
 
     public void receiveMessage(String message) {
@@ -52,6 +57,10 @@ public class ClientScoreController {
                     updateListView();
                 }
             });
+        }
+
+        if (message.startsWith("NEW-ROUND")) {
+            initiateNextRoundTransition();
         }
     }
 
@@ -103,6 +112,17 @@ public class ClientScoreController {
     private void endResults() {
         finalResults.setVisible(true);
         winnerLabel.setVisible(true);
+    }
+
+    private void initiateNextRoundTransition() {
+        nextRoundTimer = new PauseTransition(Duration.seconds(5));
+        nextRoundTimer.setOnFinished(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                stateManager.switchToGame();
+            }
+        });
+        nextRoundTimer.play();
     }
 
 
