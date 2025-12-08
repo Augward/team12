@@ -1,11 +1,6 @@
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
-import java.util.Objects;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import java.util.concurrent.*;
 
 /**
  * ClientApplication is what the user actually runs to create a client to play the pictionary game.
@@ -16,7 +11,7 @@ public class ClientApplication extends Application {
     public void start(Stage stage) throws Exception {
         Client client = new Client("172.17.83.30"); // A new client instance is created with the hostname
         Player player = new Player(""); // a new player is instantiated with a blank name
-        executorService.execute(client::runClient); // the client is added to the threadpool and is executed
+        executorService.execute(client::runClient); // the client is added to the thread pool and is executed
 
 
         ClientStateManager stateManager = new ClientStateManager(); // stateManager is created

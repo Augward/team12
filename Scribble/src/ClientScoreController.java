@@ -110,7 +110,7 @@ public class ClientScoreController {
 
     private void initiateNextRoundTransition() {
         PauseTransition nextRoundTimer = new PauseTransition(Duration.seconds(5));
-        nextRoundTimer.setOnFinished(new EventHandler<ActionEvent>() {
+        nextRoundTimer.setOnFinished(new EventHandler<>() {
             @Override
             public void handle(ActionEvent event) {
                 stateManager.switchToGame();
