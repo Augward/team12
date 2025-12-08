@@ -29,9 +29,6 @@ public class ClientStateManager {
 
     private Stage mainStage;
 
-    private Client client;
-    private Player player;
-
     /**
      * SetStage sets the main stage to the inputted stage type, used to switch UI for a user.
      * @param stage the desired stage type.
@@ -59,7 +56,6 @@ public class ClientStateManager {
         blockScene = new Scene(blockLoader.load());
         blockController = blockLoader.getController();
 
-
         FXMLLoader scoreLoader = new FXMLLoader(getClass().getResource("ClientScorePanel.fxml"));
         scoreScene = new Scene(scoreLoader.load());
         scoreController = scoreLoader.getController();
@@ -72,8 +68,6 @@ public class ClientStateManager {
      * @param p the player being assigned
      */
     public void setClient(Client c, Player p){
-        client = c;
-        player = p;
 
         lobbyController.setClient(c);
         playerController.setClient(c,p);

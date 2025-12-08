@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.TextArea?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -21,8 +18,7 @@
         </columnConstraints>
         <rowConstraints>
             <RowConstraints prefHeight="20.0" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="-Infinity" prefHeight="360.0" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="-Infinity" prefHeight="100.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="-Infinity" prefHeight="460.0" vgrow="SOMETIMES" />
             <RowConstraints prefHeight="20.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
@@ -32,8 +28,7 @@
               </columnConstraints>
               <rowConstraints>
                 <RowConstraints maxHeight="-Infinity" prefHeight="50.0" vgrow="SOMETIMES" />
-                <RowConstraints maxHeight="-Infinity" prefHeight="270.0" vgrow="SOMETIMES" />
-                <RowConstraints maxHeight="-Infinity" prefHeight="40.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="-Infinity" prefHeight="410.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
                   <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #46178F;" />
@@ -43,37 +38,6 @@
                      </font>
                   </Label>
                   <TextArea fx:id="serverLogs" editable="false" prefHeight="240.0" prefWidth="460.0" promptText="Waiting..." style="-fx-background-color: #E5F3FD;" GridPane.rowIndex="1" />
-                  <TextField fx:id="serverEntry" alignment="CENTER" onKeyTyped="#serverInput" promptText="Text Input for Server Entry" style="-fx-background-color: #E5F3FD;" GridPane.rowIndex="2" />
-               </children>
-            </GridPane>
-            <GridPane GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
-              <columnConstraints>
-                  <ColumnConstraints hgrow="SOMETIMES" prefWidth="150.0" />
-                <ColumnConstraints hgrow="SOMETIMES" prefWidth="150.0" />
-                <ColumnConstraints hgrow="SOMETIMES" prefWidth="150.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
-               <children>
-                  <RadioButton fx:id="gameLive" contentDisplay="CENTER" mnemonicParsing="false" onAction="#radioUpdate" prefHeight="20.0" prefWidth="150.0" selected="true" text="Game Live" textAlignment="CENTER">
-                     <toggleGroup>
-                        <ToggleGroup fx:id="Status" />
-                     </toggleGroup>
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </RadioButton>
-                  <RadioButton fx:id="gamePause" mnemonicParsing="false" onAction="#radioUpdate" prefHeight="20.0" prefWidth="150.0" text="Game Pause" toggleGroup="$Status" GridPane.columnIndex="1">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </RadioButton>
-                  <RadioButton fx:id="gameEnd" mnemonicParsing="false" onAction="#radioUpdate" prefHeight="20.0" prefWidth="150.0" text="Game End" toggleGroup="$Status" GridPane.columnIndex="2">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </RadioButton>
                </children>
             </GridPane>
          </children>
