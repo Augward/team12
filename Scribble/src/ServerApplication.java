@@ -11,6 +11,13 @@ public class ServerApplication extends Application {
         launch(args);
     }
 
+    /**
+     * Loads in the FXML file. Makes a new instance of Server and adds the ServerController as the parameter.
+     * Makes the window with the loaded FXML and displays it to the screen. Makes an executor service and runs
+     * the runServer method.
+     * @param primaryStage Window
+     * @throws IOException IOException
+     */
     @Override
     public void start(Stage primaryStage) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/ServerPanel.fxml"));
