@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="500.0" prefWidth="500.0" style="-fx-background-color: #1368CE;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ServerController">
+<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="500.0" prefWidth="500.0" style="-fx-background-color: #1368CE;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ServerController">
    <children>
       <GridPane alignment="CENTER" prefHeight="500.0" prefWidth="500.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columnConstraints>
@@ -42,7 +42,7 @@
                         <Font size="36.0" />
                      </font>
                   </Label>
-                  <TextArea fx:id="serverLogs" prefHeight="240.0" prefWidth="460.0" promptText="Waiting..." style="-fx-background-color: #E5F3FD;" GridPane.rowIndex="1" />
+                  <TextArea fx:id="serverLogs" editable="false" prefHeight="240.0" prefWidth="460.0" promptText="Waiting..." style="-fx-background-color: #E5F3FD;" GridPane.rowIndex="1" />
                   <TextField fx:id="serverEntry" alignment="CENTER" onKeyTyped="#serverInput" promptText="Text Input for Server Entry" style="-fx-background-color: #E5F3FD;" GridPane.rowIndex="2" />
                </children>
             </GridPane>
