@@ -7,7 +7,6 @@ public class ClientBlockController {
 
 
     private Client client;
-    private ClientStateManager stateManager;
 
 
     public void setClient(Client client) {
@@ -15,15 +14,12 @@ public class ClientBlockController {
         client.setListener(this::receiveMessage);
     }
 
-    public void setStateManager(ClientStateManager manager) {
-        stateManager = manager;
-    }
 
     public void receiveMessage(String message){
         if (message.startsWith("GUESS|")){
-            gameUpdatesView.appendText(message.split("|",2)[1]);
+            gameUpdatesView.appendText(message.split("\\|",2)[1]);
         } else if (message.startsWith("CLEAR|")) {
             gameUpdatesView.clear();
-        } else if (message.startsWith(""));
+        }
     }
 }
