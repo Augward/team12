@@ -113,22 +113,19 @@ public class Server {
     }
 
     public void newPlayer(String msg){
-        ClientHandler handler = clientHandlers.get(counter-1);
+        ClientHandler handler = clientHandlers.get(Integer.parseInt(msg.split("\\|")[1] ));
 
-        String name = msg.split("\\|")[1];
+        String name = msg.split("\\|")[2];
 
         controller.serverInput("Player joined: " + name);
 
         Player temp = new Player(name);
-        temp.setClientId(counter);
+        temp.setClientId(Integer.parseInt(msg.split("\\|")[1]));
         players.add(temp);
-        currentJoins.add(msg.split("\\|")[0].concat("|").concat(String.valueOf(counter-1)).concat("|").concat(name));
+        currentJoins.add(msg);
         scores.put(name, 0);
 
         handler.sendData("JOIN-OK|" + name);
-        if (counter-1 == 1){
-            handler.sendData("HOST");
-        }
 
         for (String mess : currentJoins){
             broadcast(mess);
