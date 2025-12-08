@@ -1,6 +1,10 @@
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
+/**
+ * ClientBlockController is the controller class for the ClientBlockPanel function. In theory, it would block new players
+ * prevents users from joining mid round, and lets them in when the round ends
+ */
 public class ClientBlockController {
 
     @FXML private TextArea gameUpdatesView;
